@@ -10,8 +10,19 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 const cairo = Cairo({ subsets: ['arabic'], variable: '--font-cairo' });
 
 export const metadata: Metadata = {
+
   title: 'JOSMM — Jordanian Society for Meteors and Meteorites',
+
   description: 'Exploring the cosmos, one meteorite at a time.',
+
+  icons: {
+
+    icon: '/JO.png',
+
+    apple: '/JO.png',
+
+  },
+
 };
 
 export default async function LocaleLayout({

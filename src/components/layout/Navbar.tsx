@@ -56,7 +56,7 @@ export default function Navbar() {
             boxShadow: '0 0 22px rgba(232,85,10,0.45)',
             animation: 'pulse-glow 3s ease-in-out infinite', padding: '4px',
           }}>
-            <img src="/josmm.png"
+            <img src="/JO.svg.png"
               alt="JOSMM Logo" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.1rem' }}>
