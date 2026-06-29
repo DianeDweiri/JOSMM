@@ -122,7 +122,7 @@ export default function RegistrationPage() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
 
           {/* Name row */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }} className="reg-grid-2">
             <Field label={isAr ? 'الاسم باللغة العربية *' : 'Name in Arabic *'}>
               <input name="name_ar" value={form.name_ar} onChange={handle} className="form-input" style={inputStyle} placeholder="الاسم الكامل بالعربية" />
             </Field>
@@ -132,7 +132,7 @@ export default function RegistrationPage() {
           </div>
 
           {/* Country + Nationality */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }} className="reg-grid-2">
             <Field label={isAr ? 'البلد *' : 'Country *'}>
               <select name="country" value={form.country} onChange={handle} className="form-input" style={{ ...inputStyle, cursor: 'pointer' }}>
                 <option value="">{isAr ? 'اختر البلد' : 'Select a Country'}</option>
@@ -151,7 +151,7 @@ export default function RegistrationPage() {
 
           {/* Degree */}
           <Field label={isAr ? 'الدرجة العلمية *' : 'Academic Degree *'}>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '0.6rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '0.6rem' }} className="degree-grid">
               {[
                 { val: 'bachelor', ar: 'البكالوريوس', en: 'Bachelor' },
                 { val: 'master', ar: 'الماجستير', en: 'Master' },
@@ -179,7 +179,7 @@ export default function RegistrationPage() {
 
           {/* Membership type */}
           <Field label={isAr ? 'نوع العضوية *' : 'Membership Type *'}>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '0.6rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '0.6rem' }} className="membership-grid">
               {[
                 { val: 'active', ar: 'عضو عامل', en: 'Active Member' },
                 { val: 'associate', ar: 'عضو منتسب', en: 'Associate Member' },
@@ -223,7 +223,7 @@ export default function RegistrationPage() {
           </Field>
 
           {/* Phone + Email */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }} className="reg-grid-2">
             <Field label={isAr ? 'رقم الهاتف مع رمز الدولة *' : 'Phone with Country Code *'}>
               <input name="phone" value={form.phone} onChange={handle} className="form-input" style={{ ...inputStyle, direction: 'ltr' }} placeholder="+962 7X XXX XXXX" />
             </Field>
@@ -233,7 +233,7 @@ export default function RegistrationPage() {
           </div>
 
           {/* Member ID + Date */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }} className="reg-grid-2">
             <Field label={isAr ? 'رقم المعرف (اختياري)' : 'Member ID (optional)'}>
               <input name="member_id" value={form.member_id} onChange={handle} className="form-input" style={inputStyle} placeholder="JOSMM-XXXX" />
             </Field>

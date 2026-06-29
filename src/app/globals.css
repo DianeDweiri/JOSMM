@@ -272,3 +272,56 @@ main, nav, footer, section, header { position: relative; z-index: 1; }
 @media (min-width: 901px) {
   .mobile-menu-btn { display: none !important; }
 }
+
+/* ── MOBILE RESPONSIVE ── */
+@media (max-width: 640px) {
+
+  /* Global */
+  h1 { font-size: clamp(1.6rem, 7vw, 2.2rem) !important; }
+
+  /* Navbar logo text — hide long names on small screens */
+  .navbar-names { display: none !important; }
+
+  /* Hero */
+  section { padding-left: 1rem !important; padding-right: 1rem !important; }
+
+  /* Registration form — stack grid columns */
+  .reg-grid-2 { grid-template-columns: 1fr !important; }
+
+  /* Cards grid — single column */
+  .card-grid { grid-template-columns: 1fr !important; }
+
+  /* News row — stack vertically */
+  .news-row { flex-direction: column !important; }
+  .news-row img { width: 100% !important; height: 180px !important; }
+
+  /* Contact page */
+  .contact-grid { grid-template-columns: 1fr !important; }
+
+  /* President section — always stack */
+  .president-inner { flex-direction: column !important; align-items: center !important; }
+
+  /* Founders grid */
+  .founders-grid { grid-template-columns: repeat(2, 1fr) !important; }
+
+  /* Sky map height */
+  .skymap-frame { height: 60vh !important; min-height: 380px !important; }
+  .skymap-tips { grid-template-columns: 1fr 1fr !important; }
+
+  /* Buttons full width on mobile */
+  .btn-stack { flex-direction: column !important; width: 100% !important; }
+  .btn-stack a, .btn-stack button { width: 100% !important; justify-content: center !important; }
+
+  /* Table — scrollable */
+  table { display: block; overflow-x: auto; }
+
+  /* Stat bar */
+  .stat-bar { flex-direction: column !important; }
+  .stat-bar > div { border-right: none !important; border-bottom: 1px solid rgba(232,85,10,0.1) !important; }
+}
+
+@media (max-width: 480px) {
+  .founders-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .degree-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .membership-grid { grid-template-columns: repeat(2, 1fr) !important; }
+}
