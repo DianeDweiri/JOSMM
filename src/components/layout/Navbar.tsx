@@ -1,0 +1,206 @@
+'use client';
+
+import { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { useLocale, useTranslations } from 'next-intl';
+import { Menu, X, ChevronDown, Globe } from 'lucide-react';
+
+export default function Navbar() {
+  const t = useTranslations('nav');
+  const locale = useLocale();
+  const otherLocale = locale === 'en' ? 'ar' : 'en';
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const aboutLinks = [
+    { key: 'aboutSub.about', href: `/${locale}#about` },
+    { key: 'aboutSub.goals', href: `/${locale}#goals` },
+    { key: 'aboutSub.president', href: `/${locale}#president` },
+    { key: 'aboutSub.founders', href: `/${locale}#founders` },
+  ];
+
+  const navLinks = [
+    { key: 'articles', href: `/${locale}/articles` },
+    { key: 'news', href: `/${locale}/news` },
+    { key: 'research', href: `/${locale}/research` },
+    { key: 'contact', href: `/${locale}/contact` },
+  ];
+
+  return (
+    <nav style={{
+      position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100,
+      transition: 'all 0.4s ease',
+      background: scrolled ? 'rgba(13,17,23,0.95)' : 'transparent',
+      backdropFilter: scrolled ? 'blur(20px)' : 'none',
+      borderBottom: scrolled ? '1px solid rgba(232,85,10,0.12)' : '1px solid transparent',
+      padding: scrolled ? '0.5rem 0' : '1rem 0',
+    }}>
+      <div style={{
+        maxWidth: '1280px', margin: '0 auto', padding: '0 1.5rem',
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem',
+      }}>
+
+        {/* Logo */}
+        <Link href={`/${locale}`} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', textDecoration: 'none', flexShrink: 0 }}>
+          <div style={{
+            width: '52px', height: '52px', borderRadius: '50%', overflow: 'hidden', flexShrink: 0,
+            background: 'rgba(255,255,255,0.95)',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            boxShadow: '0 0 22px rgba(232,85,10,0.45)',
+            animation: 'pulse-glow 3s ease-in-out infinite', padding: '4px',
+          }}>
+            <img src="/josmm.png"
+              alt="JOSMM Logo" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.1rem' }}>
+            <span style={{ fontWeight: 800, fontSize: '0.78rem', color: '#f5f0ee', lineHeight: 1.2 }}>
+              Jordanian Society for Meteors and Meteorites
+            </span>
+            <span style={{ fontWeight: 700, fontSize: '0.78rem', color: 'var(--accent-orange)', lineHeight: 1.2, fontFamily: 'var(--font-ar)' }}>
+              الجمعية الأردنية للشهب والنيازك
+            </span>
+          </div>
+        </Link>
+
+        {/* Desktop Nav */}
+        <div className="desktop-nav" style={{ display: 'flex', alignItems: 'center', gap: '0.1rem' }}>
+          <Link href={`/${locale}`} className="nav-link">{t('home')}</Link>
+
+          {/* About Dropdown */}
+          <div style={{ position: 'relative' }}
+            onMouseEnter={() => setAboutOpen(true)}
+            onMouseLeave={() => setAboutOpen(false)}
+          >
+            <button className="nav-link" style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+              {t('about')}
+              <ChevronDown size={14} style={{ transition: 'transform 0.3s', transform: aboutOpen ? 'rotate(180deg)' : 'rotate(0deg)' }} />
+            </button>
+            <div style={{
+              position: 'absolute', top: 'calc(100% - 4px)',
+              [locale === 'ar' ? 'right' : 'left']: 0,
+              background: 'rgba(13,17,23,0.98)',
+              border: '1px solid rgba(232,85,10,0.18)', borderRadius: '0.85rem',
+              padding: '0.75rem 0.4rem 0.4rem', minWidth: '210px',
+              backdropFilter: 'blur(20px)',
+              boxShadow: '0 25px 60px rgba(0,0,0,0.7)',
+              zIndex: 200,
+              transition: 'all 0.3s cubic-bezier(0.34,1.56,0.64,1)',
+              opacity: aboutOpen ? 1 : 0,
+              transform: aboutOpen ? 'translateY(0) scale(1)' : 'translateY(-8px) scale(0.97)',
+              pointerEvents: aboutOpen ? 'all' : 'none',
+            }}>
+              {aboutLinks.map(({ key, href }) => (
+                <Link key={key} href={href} style={{
+                  display: 'block', padding: '0.6rem 0.9rem',
+                  color: 'rgba(245,240,238,0.8)', textDecoration: 'none',
+                  fontSize: '0.875rem', borderRadius: '0.5rem', transition: 'all 0.2s ease',
+                }}
+                  onMouseEnter={e => {
+                    (e.currentTarget as HTMLElement).style.background = 'rgba(232,85,10,0.1)';
+                    (e.currentTarget as HTMLElement).style.color = '#e8550a';
+                    (e.currentTarget as HTMLElement).style.paddingLeft = '1.2rem';
+                  }}
+                  onMouseLeave={e => {
+                    (e.currentTarget as HTMLElement).style.background = 'transparent';
+                    (e.currentTarget as HTMLElement).style.color = 'rgba(245,240,238,0.8)';
+                    (e.currentTarget as HTMLElement).style.paddingLeft = '0.9rem';
+                  }}
+                >
+                  {t(key as any)}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          {navLinks.map(({ key, href }) => (
+            <Link key={key} href={href} className="nav-link">{t(key as any)}</Link>
+          ))}
+
+          {/* Sky Map CTA */}
+          <Link href={`/${locale}/skymap`} className="btn-glow btn-primary"
+            style={{ fontSize: '0.82rem', padding: '0.5rem 1.1rem', marginLeft: '0.5rem' }}>
+            {t('skymap')}
+          </Link>
+
+          {/* Language switcher */}
+          <Link href={`/${otherLocale}`} style={{
+            display: 'flex', alignItems: 'center', gap: '0.3rem',
+            color: 'var(--accent-orange)', textDecoration: 'none',
+            fontSize: '0.85rem', fontWeight: 600, padding: '0.4rem 0.75rem',
+            borderRadius: '9999px', border: '1px solid rgba(232,85,10,0.3)',
+            transition: 'all 0.3s ease', marginLeft: '0.25rem',
+          }}
+            onMouseEnter={e => {
+              (e.currentTarget as HTMLElement).style.background = 'rgba(232,85,10,0.1)';
+              (e.currentTarget as HTMLElement).style.borderColor = 'rgba(232,85,10,0.6)';
+            }}
+            onMouseLeave={e => {
+              (e.currentTarget as HTMLElement).style.background = 'transparent';
+              (e.currentTarget as HTMLElement).style.borderColor = 'rgba(232,85,10,0.3)';
+            }}
+          >
+            <Globe size={14} />
+            {otherLocale === 'ar' ? 'العربية' : 'English'}
+          </Link>
+        </div>
+
+        {/* Mobile button */}
+        <button onClick={() => setMenuOpen(!menuOpen)} className="mobile-menu-btn"
+          style={{ background: 'none', border: 'none', color: 'var(--accent-orange)', cursor: 'pointer', padding: '0.5rem' }}>
+          {menuOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
+      </div>
+
+      {/* Mobile Menu */}
+      {menuOpen && (
+        <div style={{
+          background: 'rgba(13,17,23,0.99)', backdropFilter: 'blur(20px)',
+          borderTop: '1px solid rgba(232,85,10,0.12)',
+          padding: '1rem 1.5rem 1.5rem',
+          display: 'flex', flexDirection: 'column', gap: '0.1rem',
+          animation: 'slide-up 0.3s ease forwards',
+        }}>
+          {[
+            { label: t('home'), href: `/${locale}` },
+            { label: t('aboutSub.about'), href: `/${locale}#about` },
+            { label: t('aboutSub.goals'), href: `/${locale}#goals` },
+            { label: t('aboutSub.president'), href: `/${locale}#president` },
+            { label: t('aboutSub.founders'), href: `/${locale}#founders` },
+            { label: t('articles'), href: `/${locale}/articles` },
+            { label: t('news'), href: `/${locale}/news` },
+            { label: t('research'), href: `/${locale}/research` },
+            { label: t('contact'), href: `/${locale}/contact` },
+          ].map(({ label, href }) => (
+            <Link key={href} href={href} onClick={() => setMenuOpen(false)} style={{
+              display: 'block', padding: '0.8rem 0.5rem',
+              color: 'rgba(245,240,238,0.85)', textDecoration: 'none',
+              fontSize: '1rem', borderBottom: '1px solid rgba(232,85,10,0.07)',
+            }}>{label}</Link>
+          ))}
+          <div style={{ marginTop: '1rem', display: 'flex', gap: '0.75rem' }}>
+            <Link href={`/${locale}/skymap`} className="btn-glow btn-primary"
+              style={{ fontSize: '0.9rem', flex: 1, justifyContent: 'center' }} onClick={() => setMenuOpen(false)}>
+              {t('skymap')}
+            </Link>
+            <Link href={`/${otherLocale}`} style={{
+              display: 'flex', alignItems: 'center', gap: '0.3rem',
+              color: 'var(--accent-orange)', textDecoration: 'none',
+              fontSize: '0.85rem', fontWeight: 600, padding: '0.5rem 1rem',
+              borderRadius: '9999px', border: '1px solid rgba(232,85,10,0.3)',
+            }}>
+              <Globe size={14} />
+              {otherLocale === 'ar' ? 'العربية' : 'English'}
+            </Link>
+          </div>
+        </div>
+      )}
+    </nav>
+  );
+}

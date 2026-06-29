@@ -1,0 +1,39 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About the Society",
+    "aboutSub": {
+      "about": "About the Society",
+      "goals": "Our Goals",
+      "president": "President's Message",
+      "founders": "Founders"
+    },
+    "articles": "Articles",
+    "news": "News",
+    "research": "Research",
+    "skymap": "Live Sky Map",
+    "contact": "Contact Us"
+  },
+  "hero": {
+    "title": "Jordanian Society for Meteors and Meteorites",
+    "subtitle": "Exploring the cosmos, one meteorite at a time.",
+    "cta": "Join Us",
+    "ctaSecondary": "Learn More"
+  },
+  "welcome": {
+    "title": "Welcome to JOSMM",
+    "body": "We are proud that you have chosen to be part of our scientific journey.",
+    "body2": "Whether you are a researcher or enthusiast, you will find a nurturing environment here."
+  },
+  "sections": {
+    "articles": "Articles",
+    "news": "Latest News",
+    "research": "Research",
+    "readMore": "Read More",
+    "viewAll": "View All"
+  },
+  "footer": {
+    "rights": "All rights reserved",
+    "society": "Jordanian Society for Meteors and Meteorites"
+  }
+}
