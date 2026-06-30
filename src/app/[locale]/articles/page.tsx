@@ -27,7 +27,9 @@ export default function ArticlesPage() {
       .from('articles')
       .select('*')
       .order('published_at', { ascending: false })
-      .then(({ data }) => {
+      .then(({ data, error }) => {
+        console.log('Articles data:', data);
+        console.log('Articles error:', error);
         setArticles(data || []);
         setLoading(false);
       });
