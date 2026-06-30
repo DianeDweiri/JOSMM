@@ -201,6 +201,22 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ── GROUP PHOTO ── */}
+      <section style={{ padding: '2rem 1.5rem 1rem', maxWidth: '1100px', margin: '0 auto' }}>
+        <div className="card-warm" style={{ padding: '0.75rem', overflow: 'hidden' }}>
+          <img
+            src="/josmm-group.png"
+            alt={isAr ? 'أعضاء الجمعية الأردنية للشهب والنيازك' : 'JOSMM Society Members'}
+            style={{
+              width: '100%',
+              height: 'auto',
+              borderRadius: '1rem',
+              display: 'block',
+            }}
+          />
+        </div>
+      </section>
+
       {/* ── ABOUT ── */}
       <section id="about" style={{ padding: '6rem 1.5rem 3rem', maxWidth: '960px', margin: '0 auto' }}>
         <div style={{ textAlign: isAr ? 'right' : 'left', marginBottom: '2.5rem' }}>
@@ -237,8 +253,7 @@ export default function HomePage() {
             { icon: '📡', en: 'Organize public events, workshops, and meteor observation nights across the kingdom.', ar: 'تنظيم الفعاليات العامة وورش العمل وليالي رصد الشهب في أنحاء المملكة.' },
           ].map((goal, i) => (
             <div key={i} className="card-warm" style={{ padding: '1.75rem', textAlign: isAr ? 'right' : 'left' }}>
-              <div style={{ fontSize: '2rem', marginBottom: '1rem' }}>{goal.icon}</div>
-              <p style={{ color: 'var(--text-secondary)', lineHeight: 1.8, fontSize: '0.95rem' }}>
+                            <p style={{ color: 'var(--text-secondary)', lineHeight: 1.8, fontSize: '0.95rem' }}>
                 {isAr ? goal.ar : goal.en}
               </p>
             </div>
@@ -253,32 +268,81 @@ export default function HomePage() {
           <div className="section-divider" />
         </div>
         <div className="card-warm" style={{ padding: '2.5rem' }}>
-          <div style={{ display: 'flex', flexDirection: isAr ? 'row-reverse' : 'row', gap: '2.5rem', flexWrap: 'wrap', alignItems: 'flex-start' }}>
+          <div style={{ display: 'flex', flexDirection: isAr ? 'row-reverse' : 'row', gap: '2.5rem', flexWrap: 'wrap', alignItems: 'flex-start' }} className="president-inner">
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.75rem', flexShrink: 0 }}>
-              <div style={{ width: '140px', height: '140px', borderRadius: '50%', border: '3px solid rgba(232,85,10,0.35)', overflow: 'hidden', boxShadow: '0 0 30px rgba(232,85,10,0.2)' }}>
+              <div style={{ width: '140px', height: '140px', borderRadius: '50%', border: '3px solid rgba(232,85,10,0.35)', overflow: 'hidden', boxShadow: '0 0 30px rgba(232,85,10,0.15)' }}>
                 <img src="/awni-Kh.jpg" alt="Dr. Awni Al-Khasawneh" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               </div>
               <div style={{ textAlign: 'center' }}>
                 <div style={{ fontWeight: 700, color: 'var(--text-primary)', fontSize: '1rem' }}>
-                  {isAr ? 'د. عوني محمد الخصاونة' : 'Dr. Awni Al-Khasawneh'}
+                  {isAr ? 'د. عوني محمد الخصاونة' : 'Dr. Awni Mohammed Al-Khasawneh'}
                 </div>
                 <div style={{ fontSize: '0.8rem', color: 'var(--accent-orange)', marginTop: '0.2rem', fontWeight: 500 }}>
-                  {isAr ? 'رئيس الجمعية' : 'Society President'}
+                  {isAr ? 'رئيس الجمعية' : 'President of the Society'}
                 </div>
               </div>
             </div>
             <div style={{ flex: 1, minWidth: '260px', textAlign: isAr ? 'right' : 'left' }}>
-              <div style={{ fontSize: '3rem', color: 'rgba(232,85,10,0.2)', lineHeight: 1, marginBottom: '0.5rem', fontFamily: 'Georgia, serif' }}>"</div>
-              <p style={{ color: 'var(--text-secondary)', lineHeight: 1.9, fontSize: '1.05rem', marginBottom: '1.25rem' }}>
-                {isAr ? 'يسعدني أن أرحب بكم في الجمعية الأردنية للشهب والنيازك، هذا الصرح العلمي الذي يجمع شغف الاستكشاف مع صرامة البحث العلمي. إن بلادنا الأردن، بصحرائها الرحبة وسمائها الصافية، تمتلك إرثاً فريداً في رصد الظواهر الفلكية.' : 'It is my pleasure to welcome you to the Jordanian Society for Meteors and Meteorites — a scientific institution that combines the passion for exploration with the rigor of scientific research. Our country, Jordan, with its vast deserts and clear skies, possesses a unique heritage in observing astronomical phenomena.'}
+              <h3 style={{ color: 'var(--text-primary)', fontWeight: 700, fontSize: '1.1rem', marginBottom: '1.25rem' }}>
+                {isAr
+                  ? 'كلمة افتتاحية بمناسبة تأسيس الجمعية الأردنية للشهب والنيازك'
+                  : 'Opening Speech on the Occasion of the Establishment of the Jordanian Society for Meteors and Meteorites'}
+              </h3>
+
+              <p style={{ color: 'var(--text-secondary)', lineHeight: 1.9, fontSize: '1.02rem', marginBottom: '1.25rem' }}>
+                {isAr
+                  ? 'بسم الله الرحمن الرحيم. مرحباً بكم في الصفحة الرسمية للجمعية الأردنية للشهب والنيازك. يسعدني أن أتوجه إليكم بتحية طيبة في هذه المناسبة المميزة، التي تشكل بداية جديدة للتعليم والثقافة العلمية في بلدنا الحبيب الأردن. إن تأسيس هذه الجمعية، الأولى من نوعها في المنطقة العربية، يعكس رؤيتنا المشتركة في توسيع آفاق المعرفة وتعزيز الفهم العلمي للشهب والنيازك.'
+                  : 'In the name of Allah, the Most Gracious, the Most Merciful. Welcome to the official page of the Jordanian Society for Meteors and Meteorites. It is my pleasure to extend a warm greeting to you on this remarkable occasion, which marks a new beginning for education and scientific culture in our beloved country, Jordan. The establishment of this society, the first of its kind in the Arab region, reflects our shared vision of expanding knowledge horizons and enhancing scientific understanding of meteors and meteorites.'}
               </p>
-              <p style={{ color: 'var(--text-secondary)', lineHeight: 1.9, fontSize: '1.05rem', marginBottom: '1.25rem' }}>
-                {isAr ? 'نسعى من خلال هذه الجمعية إلى أن نكون صوتاً علمياً أردنياً مسموعاً على الصعيد الدولي، وأن نُسهم في تطوير منظومة البحث العلمي الفلكي في المنطقة العربية بأسرها.' : 'Through this society, we strive to be a recognized Jordanian scientific voice on the international stage, and to contribute to the development of the astronomical research system across the entire Arab region.'}
+
+              <p style={{ color: 'var(--text-secondary)', lineHeight: 1.9, fontSize: '1.02rem', marginBottom: '1.25rem' }}>
+                {isAr
+                  ? 'نشأت فكرة تأسيس هذه الجمعية من جهود مشتركة بين أكاديميين وباحثين متخصصين يؤمنون بالدور الحيوي للعلم في تقدم المجتمع وتطوره. ومن خلال هذه الجمعية، نهدف إلى دعم الأبحاث والدراسات المتخصصة حول الشهب والنيازك، مع التركيز على آثارها البيئية والعلمية. وتتمثل أولويتنا القصوى في رفع مستوى الوعي العلمي لدى الأجيال الجديدة من خلال البرامج التعليمية وورش العمل المخصصة للأطفال والشباب، والتي ستساهم في ترسيخ ثقافة تقدّر هذه الظواهر الكونية.'
+                  : 'The idea of founding this society stemmed from the combined efforts of academics and specialized researchers who believe in the vital role of science in the progress and development of society. Through this society, we aim to support research and specialized studies on meteors and meteorites, with a focus on their environmental and scientific impacts. Our top priority is to elevate scientific awareness among new generations through educational programs and workshops designed for children and youth. These initiatives will help cultivate a culture that values these celestial phenomena.'}
               </p>
-              <p style={{ color: 'var(--text-secondary)', lineHeight: 1.9, fontSize: '1.05rem' }}>
-                {isAr ? 'أدعوكم جميعاً للمشاركة الفاعلة في أنشطتنا وفعالياتنا، فالعلم لا يزدهر إلا بالتعاون والحماس المشترك.' : 'I invite you all to actively participate in our activities and events, for science only flourishes through collaboration and shared enthusiasm.'}
+
+              <p style={{ color: 'var(--text-secondary)', lineHeight: 1.9, fontSize: '1.02rem', marginBottom: '1.25rem' }}>
+                {isAr
+                  ? 'نؤمن إيماناً راسخاً بأهمية بناء قاعدة معرفية شاملة لتوثيق الأحداث الفلكية. لذلك، ستعمل الجمعية على تسجيل الشهب والنيازك التي تسقط في الأردن، بالتعاون مع الجهات الحكومية مثل وزارات البيئة والثقافة والتعليم. هذا التعاون سيساهم في وضع سياسات موحدة وهيئات تنسيقية بين المؤسسات المحلية والدولية ذات الصلة. ويمثل هذا المشروع خطوة مهمة نحو تطوير مرجع علمي شامل للباحثين والمهتمين على حد سواء.'
+                  : 'We firmly believe in the importance of building a comprehensive knowledge base to document astronomical events. Therefore, the society will work on recording meteors and meteorites that fall in Jordan, in collaboration with government entities such as the Ministries of Environment, Culture, and Education. This collaboration will help establish unified policies and coordinating bodies between relevant local and international institutions. This project represents a significant step toward developing a comprehensive scientific reference for researchers and enthusiasts alike.'}
               </p>
-              <div style={{ fontSize: '3rem', color: 'rgba(232,85,10,0.2)', lineHeight: 1, marginTop: '0.5rem', fontFamily: 'Georgia, serif', textAlign: isAr ? 'left' : 'right' }}>"</div>
+
+              <p style={{ color: 'var(--text-secondary)', lineHeight: 1.9, fontSize: '1.02rem', marginBottom: '1.25rem' }}>
+                {isAr
+                  ? 'يشكل تعزيز التعاون العربي والدولي أيضاً ركيزة أساسية في سياستنا. هدفنا هو تسهيل تبادل المعرفة وتقوية جهود البحث في هذا المجال الحيوي، الذي يتطلب جهوداً جماعية لمواجهة التحديات القائمة.'
+                  : 'Enhancing Arab and international cooperation is also a cornerstone of our policy. Our goal is to facilitate knowledge exchange and strengthen research efforts in this vital field, which requires collective endeavors to tackle existing challenges.'}
+              </p>
+
+              <p style={{ color: 'var(--text-secondary)', lineHeight: 1.9, fontSize: '1.02rem', marginBottom: '1.25rem' }}>
+                {isAr
+                  ? 'من بين خططنا المستقبلية، نتطلع إلى إنشاء مختبر متطور مخصص لجمع النيازك وتحليلها وتصنيفها. لن يساهم هذا المركز فقط في دراسة النيازك والكشف عن معلومات قيمة حول نشأة وتطور المجموعة الشمسية، بل سيقوم أيضاً بتدريب الطلاب على استخدام الأجهزة والبرمجيات المتقدمة لتحليل النيازك. هذه المبادرة ستعزز مهارات الباحثين والطلاب في العلوم الفلكية. كما نخطط لإنشاء معرض دائم للنيازك، يُظهر جمال وتنوع هذه الأجسام الكونية لإلهام الزوار وترسيخ ثقافة الاستكشاف العلمي.'
+                  : 'Among our future plans, we aspire to establish an advanced laboratory dedicated to the collection, analysis, and classification of meteorites. This center will not only contribute to studying meteorites and uncovering valuable information about the origin and evolution of the solar system, but it will also train students in the use of advanced equipment and software for meteorite analysis. This initiative will enhance the skills of researchers and students in astronomical sciences. Additionally, we plan to create a permanent meteorite exhibition, showcasing the beauty and diversity of these celestial objects to inspire visitors and foster a culture of scientific exploration.'}
+              </p>
+
+              <p style={{ color: 'var(--text-secondary)', lineHeight: 1.9, fontSize: '1.02rem', marginBottom: '1.25rem' }}>
+                {isAr
+                  ? 'علاوة على ذلك، سندعو إلى تشريعات وأنظمة واضحة تحكم البحث في النيازك وجمعها ودراستها. يجب أن تحدد هذه القوانين حقوق ومسؤوليات الباحثين، لضمان استخدام مستدام وفعال لهذه الموارد القيمة مع الالتزام بالمعايير البيئية والقانونية.'
+                  : 'Furthermore, we will advocate for clear legislation and regulations governing the research, collection, and study of meteorites. These laws should define the rights and responsibilities of researchers, ensuring sustainable and effective utilization of these valuable resources while adhering to environmental and legal standards.'}
+              </p>
+
+              <p style={{ color: 'var(--text-secondary)', lineHeight: 1.9, fontSize: '1.02rem', marginBottom: '1.25rem' }}>
+                {isAr
+                  ? 'في الختام، أود أن أؤكد أن الجمعية الأردنية للشهب والنيازك ستلعب دوراً حاسماً في النهوض بالتعليم والثقافة العلمية داخل مجتمعنا. نحن متحمسون للشروع في هذه الرحلة ونتطلع إلى مشاركتكم الفعالة وإسهاماتكم القيمة في هذا المسعى العلمي الرائد.'
+                  : 'In conclusion, I want to emphasize that the Jordanian Society for Meteors and Meteorites will play a crucial role in advancing education and scientific culture within our community. We are excited to embark on this journey and look forward to your active participation and valuable contributions to this pioneering scientific endeavor.'}
+              </p>
+
+              <p style={{ color: 'var(--text-secondary)', lineHeight: 1.9, fontSize: '1.02rem', marginBottom: '1.5rem' }}>
+                {isAr
+                  ? 'شكراً لدعمكم وتشجيعكم. نأمل أن تُشعل هذه المنصة شغفكم بهذا المجال الرائع، مجال علم الفلك. والسلام عليكم ورحمة الله وبركاته.'
+                  : 'Thank you for your support and encouragement. We hope this platform ignites your passion for the fascinating field of astronomy. Peace, mercy, and blessings be upon you.'}
+              </p>
+
+              <div style={{ fontWeight: 700, color: 'var(--text-primary)', fontSize: '0.95rem', paddingTop: '1rem', borderTop: '1px solid var(--border-warm)' }}>
+                {isAr ? 'د. عوني محمد الخصاونة' : 'Dr. Awni Mohammed Al-Khasawneh'}
+                <div style={{ fontSize: '0.82rem', color: 'var(--accent-orange)', fontWeight: 500, marginTop: '0.2rem' }}>
+                  {isAr ? 'رئيس الجمعية الأردنية للشهب والنيازك' : 'President of the Jordanian Society for Meteors and Meteorites'}
+                </div>
+              </div>
             </div>
           </div>
         </div>

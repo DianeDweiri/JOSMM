@@ -37,7 +37,7 @@ export default function Navbar() {
     <nav style={{
       position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100,
       transition: 'all 0.4s ease',
-      background: scrolled ? 'rgba(13,17,23,0.95)' : 'transparent',
+      background: scrolled ? 'rgba(250,246,241,0.92)' : 'transparent',
       backdropFilter: scrolled ? 'blur(20px)' : 'none',
       borderBottom: scrolled ? '1px solid rgba(232,85,10,0.12)' : '1px solid transparent',
       padding: scrolled ? '0.5rem 0' : '1rem 0',
@@ -61,7 +61,7 @@ export default function Navbar() {
               alt="JOSMM Logo" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.1rem' }}>
-            <span style={{ fontWeight: 800, fontSize: '0.78rem', color: '#f5f0ee', lineHeight: 1.2 }}>
+            <span style={{ fontWeight: 800, fontSize: '0.78rem', color: '#2b211a', lineHeight: 1.2 }}>
               Jordanian Society for Meteors and Meteorites
             </span>
             <span style={{ fontWeight: 700, fontSize: '0.78rem', color: 'var(--accent-orange)', lineHeight: 1.2, fontFamily: 'var(--font-ar)' }}>
@@ -86,7 +86,7 @@ export default function Navbar() {
             <div style={{
               position: 'absolute', top: 'calc(100% - 4px)',
               [locale === 'ar' ? 'right' : 'left']: 0,
-              background: 'rgba(13,17,23,0.98)',
+              background: 'rgba(255,255,255,0.97)',
               border: '1px solid rgba(232,85,10,0.18)', borderRadius: '0.85rem',
               padding: '0.75rem 0.4rem 0.4rem', minWidth: '210px',
               backdropFilter: 'blur(20px)',
@@ -100,7 +100,7 @@ export default function Navbar() {
               {aboutLinks.map(({ key, href }) => (
                 <Link key={key} href={href} style={{
                   display: 'block', padding: '0.6rem 0.9rem',
-                  color: 'rgba(245,240,238,0.8)', textDecoration: 'none',
+                  color: 'rgba(43,33,26,0.75)', textDecoration: 'none',
                   fontSize: '0.875rem', borderRadius: '0.5rem', transition: 'all 0.2s ease',
                 }}
                   onMouseEnter={e => {
@@ -167,7 +167,7 @@ export default function Navbar() {
           left: 0,
           right: 0,
           width: '100%',
-          background: 'rgba(13,17,23,0.99)', backdropFilter: 'blur(20px)',
+          background: 'rgba(255,255,255,0.98)', backdropFilter: 'blur(20px)',
           borderTop: '1px solid rgba(232,85,10,0.12)',
           padding: '1rem 1.5rem 1.5rem',
           display: 'flex', flexDirection: 'column', gap: '0.1rem',
@@ -190,7 +190,7 @@ export default function Navbar() {
           ].map(({ label, href }) => (
             <Link key={href} href={href} onClick={() => setMenuOpen(false)} style={{
               display: 'block', padding: '0.8rem 0.5rem',
-              color: 'rgba(245,240,238,0.85)', textDecoration: 'none',
+              color: 'rgba(43,33,26,0.85)', textDecoration: 'none',
               fontSize: '1rem', borderBottom: '1px solid rgba(232,85,10,0.07)',
             }}>{label}</Link>
           ))}
