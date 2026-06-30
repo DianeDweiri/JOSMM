@@ -43,14 +43,15 @@ export default function Navbar() {
       padding: scrolled ? '0.5rem 0' : '1rem 0',
     }}>
       <div style={{
-        maxWidth: '1280px', margin: '0 auto', padding: '0 1.5rem',
-        display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem',
+        maxWidth: '1280px', margin: '0 auto', padding: '0 1rem',
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem',
+        width: '100%', boxSizing: 'border-box',
       }}>
 
         {/* Logo */}
-        <Link href={`/${locale}`} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', textDecoration: 'none', flexShrink: 0 }}>
+        <Link href={`/${locale}`} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', textDecoration: 'none', flexShrink: 1, minWidth: 0, overflow: 'hidden' }}>
           <div style={{
-            width: '52px', height: '52px', borderRadius: '50%', overflow: 'hidden', flexShrink: 0,
+            width: '42px', height: '42px', borderRadius: '50%', overflow: 'hidden', flexShrink: 0,
             background: 'rgba(255,255,255,0.95)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             boxShadow: '0 0 22px rgba(232,85,10,0.45)',
@@ -153,7 +154,7 @@ export default function Navbar() {
 
         {/* Mobile button */}
         <button onClick={() => setMenuOpen(!menuOpen)} className="mobile-menu-btn"
-          style={{ background: 'none', border: 'none', color: 'var(--accent-orange)', cursor: 'pointer', padding: '0.5rem' }}>
+          style={{ background: 'rgba(232,85,10,0.08)', border: '1px solid rgba(232,85,10,0.2)', borderRadius: '0.6rem', color: 'var(--accent-orange)', cursor: 'pointer', padding: '0.5rem', flexShrink: 0, zIndex: 150, position: 'relative' }}>
           {menuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
@@ -161,11 +162,20 @@ export default function Navbar() {
       {/* Mobile Menu */}
       {menuOpen && (
         <div style={{
+          position: 'absolute',
+          top: '100%',
+          left: 0,
+          right: 0,
+          width: '100%',
           background: 'rgba(13,17,23,0.99)', backdropFilter: 'blur(20px)',
           borderTop: '1px solid rgba(232,85,10,0.12)',
           padding: '1rem 1.5rem 1.5rem',
           display: 'flex', flexDirection: 'column', gap: '0.1rem',
           animation: 'slide-up 0.3s ease forwards',
+          zIndex: 99,
+          maxHeight: '80vh',
+          overflowY: 'auto',
+          boxSizing: 'border-box',
         }}>
           {[
             { label: t('home'), href: `/${locale}` },
