@@ -13,6 +13,7 @@ export default function RenderContent({ text }: { text: string }) {
         if (urlRegex.test(part)) {
           return (
             
+              <a
               key={i}
               href={part}
               target="_blank"
