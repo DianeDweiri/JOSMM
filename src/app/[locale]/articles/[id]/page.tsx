@@ -5,6 +5,7 @@ import { useLocale } from 'next-intl';
 import { useParams } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 import Link from 'next/link';
+import RenderContent from '@/components/ui/RenderContent';
 
 interface Article {
   id: string;
@@ -86,9 +87,7 @@ export default function ArticleDetailPage() {
           <span>{new Date(article.published_at).toLocaleDateString(isAr ? 'ar-JO' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
         </div>
 
-        <div style={{ color: 'var(--text-secondary)', lineHeight: 1.9, fontSize: '1.05rem', whiteSpace: 'pre-wrap' }}>
-          {isAr ? (article.content_ar || article.excerpt_ar) : (article.content_en || article.excerpt_en)}
-        </div>
+        <RenderContent text={isAr ? (article.content_ar || article.excerpt_ar) : (article.content_en || article.excerpt_en)} />
       </div>
     </main>
   );

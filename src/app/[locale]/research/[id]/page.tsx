@@ -5,6 +5,7 @@ import { useLocale } from 'next-intl';
 import { useParams } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 import Link from 'next/link';
+import RenderContent from '@/components/ui/RenderContent';
 
 interface Research {
   id: string;
@@ -93,9 +94,7 @@ export default function ResearchDetailPage() {
           </a>
         )}
 
-        <div style={{ color: 'var(--text-secondary)', lineHeight: 1.9, fontSize: '1.05rem', whiteSpace: 'pre-wrap' }}>
-          {isAr ? (item.content_ar || item.excerpt_ar) : (item.content_en || item.excerpt_en)}
-        </div>
+        <RenderContent text={isAr ? (item.content_ar || item.excerpt_ar) : (item.content_en || item.excerpt_en)} />
       </div>
     </main>
   );

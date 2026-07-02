@@ -5,6 +5,7 @@ import { useLocale } from 'next-intl';
 import { useParams } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 import Link from 'next/link';
+import RenderContent from '@/components/ui/RenderContent';
 
 interface NewsItem {
   id: string;
@@ -82,9 +83,7 @@ export default function NewsDetailPage() {
         <h1 style={{ fontSize: 'clamp(1.6rem, 4vw, 2.4rem)', fontWeight: 800, color: 'var(--text-primary)', lineHeight: 1.3, marginBottom: '2rem' }}>
           {isAr ? item.title_ar : item.title_en}
         </h1>
-        <div style={{ color: 'var(--text-secondary)', lineHeight: 1.9, fontSize: '1.05rem', whiteSpace: 'pre-wrap' }}>
-          {isAr ? (item.content_ar || item.excerpt_ar) : (item.content_en || item.excerpt_en)}
-        </div>
+        <RenderContent text={isAr ? (item.content_ar || item.excerpt_ar) : (item.content_en || item.excerpt_en)} />
       </div>
     </main>
   );
