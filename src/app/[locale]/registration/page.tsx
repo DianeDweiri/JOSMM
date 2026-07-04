@@ -70,9 +70,9 @@ export default function RegistrationPage() {
 
   const inputStyle: React.CSSProperties = {
     width: '100%', padding: '0.8rem 1rem',
-    background: 'rgba(13,17,23,0.8)',
-    border: '1px solid rgba(30,45,61,0.9)',
-    borderRadius: '0.65rem', color: 'var(--text-primary)',
+    background: '#ffffff',
+    border: '1px solid #e8dccc',
+    borderRadius: '0.65rem', color: '#2b211a',
     fontSize: '0.92rem', outline: 'none',
     transition: 'border-color 0.2s, box-shadow 0.2s',
     textAlign: isAr ? 'right' : 'left',
@@ -108,7 +108,7 @@ export default function RegistrationPage() {
 
   return (
     <main style={{ minHeight: '100vh', padding: '8rem 1.5rem 6rem', maxWidth: '760px', margin: '0 auto' }}>
-      <style>{`.form-input:focus { border-color: rgba(232,85,10,0.5) !important; box-shadow: 0 0 0 3px rgba(232,85,10,0.07) !important; }`}</style>
+      <style>{`.form-input:focus { border-color: rgba(232,85,10,0.5) !important; box-shadow: 0 0 0 3px rgba(232,85,10,0.07) !important; outline: none !important; } .form-input { color: #2b211a !important; } .form-input::placeholder { color: #8a7d72 !important; }`}</style>
 
       <div style={{ marginBottom: '2.5rem', textAlign: isAr ? 'right' : 'left' }}>
         <h1 className="section-title">{isAr ? 'التسجيل' : 'Registration'}</h1>
@@ -162,8 +162,8 @@ export default function RegistrationPage() {
                   style={{
                     padding: '0.65rem', borderRadius: '0.6rem', fontSize: '0.82rem', fontWeight: 600, cursor: 'pointer',
                     border: `1px solid ${form.degree === d.val ? 'rgba(232,85,10,0.6)' : 'rgba(30,45,61,0.9)'}`,
-                    background: form.degree === d.val ? 'rgba(232,85,10,0.12)' : 'rgba(13,17,23,0.8)',
-                    color: form.degree === d.val ? 'var(--accent-orange)' : 'var(--text-muted)',
+                    background: form.degree === d.val ? 'rgba(232,85,10,0.12)' : '#ffffff',
+                    color: form.degree === d.val ? 'var(--accent-orange)' : '#5c4f44',
                     transition: 'all 0.2s ease',
                   }}>
                   {isAr ? d.ar : d.en}
@@ -190,8 +190,8 @@ export default function RegistrationPage() {
                   style={{
                     padding: '0.65rem', borderRadius: '0.6rem', fontSize: '0.82rem', fontWeight: 600, cursor: 'pointer',
                     border: `1px solid ${form.membership_type === m.val ? 'rgba(232,85,10,0.6)' : 'rgba(30,45,61,0.9)'}`,
-                    background: form.membership_type === m.val ? 'rgba(232,85,10,0.12)' : 'rgba(13,17,23,0.8)',
-                    color: form.membership_type === m.val ? 'var(--accent-orange)' : 'var(--text-muted)',
+                    background: form.membership_type === m.val ? 'rgba(232,85,10,0.12)' : '#ffffff',
+                    color: form.membership_type === m.val ? 'var(--accent-orange)' : '#5c4f44',
                     transition: 'all 0.2s ease',
                   }}>
                   {isAr ? m.ar : m.en}
@@ -212,8 +212,8 @@ export default function RegistrationPage() {
                   style={{
                     padding: '0.55rem 1.1rem', borderRadius: '9999px', fontSize: '0.82rem', fontWeight: 600, cursor: 'pointer',
                     border: `1px solid ${form.how_heard === h.val ? 'rgba(232,85,10,0.6)' : 'rgba(30,45,61,0.9)'}`,
-                    background: form.how_heard === h.val ? 'rgba(232,85,10,0.12)' : 'rgba(13,17,23,0.8)',
-                    color: form.how_heard === h.val ? 'var(--accent-orange)' : 'var(--text-muted)',
+                    background: form.how_heard === h.val ? 'rgba(232,85,10,0.12)' : '#ffffff',
+                    color: form.how_heard === h.val ? 'var(--accent-orange)' : '#5c4f44',
                     transition: 'all 0.2s ease',
                   }}>
                   {isAr ? h.ar : h.en}
@@ -286,8 +286,8 @@ export default function RegistrationPage() {
                   style={{
                     padding: '0.55rem 1.5rem', borderRadius: '9999px', fontSize: '0.85rem', fontWeight: 600, cursor: 'pointer',
                     border: `1px solid ${form.agreed_to_terms === opt.val ? 'rgba(232,85,10,0.6)' : 'rgba(30,45,61,0.9)'}`,
-                    background: form.agreed_to_terms === opt.val ? 'rgba(232,85,10,0.12)' : 'rgba(13,17,23,0.8)',
-                    color: form.agreed_to_terms === opt.val ? 'var(--accent-orange)' : 'var(--text-muted)',
+                    background: form.agreed_to_terms === opt.val ? 'rgba(232,85,10,0.12)' : '#ffffff',
+                    color: form.agreed_to_terms === opt.val ? 'var(--accent-orange)' : '#5c4f44',
                     transition: 'all 0.2s ease',
                   }}>
                   {isAr ? opt.ar : opt.en}
