@@ -252,7 +252,7 @@ html, body {
   overflow-x: hidden;
 }
 
-* {
+img, video, iframe, table {
   max-width: 100%;
 }
 
