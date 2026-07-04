@@ -73,6 +73,8 @@ export default function RegistrationPage() {
     background: '#ffffff',
     border: '1px solid #e8dccc',
     borderRadius: '0.65rem', color: '#2b211a',
+    WebkitTextFillColor: '#2b211a',
+    caretColor: '#e8550a',
     fontSize: '0.92rem', outline: 'none',
     transition: 'border-color 0.2s, box-shadow 0.2s',
     textAlign: isAr ? 'right' : 'left',
@@ -108,7 +110,16 @@ export default function RegistrationPage() {
 
   return (
     <main style={{ minHeight: '100vh', padding: '8rem 1.5rem 6rem', maxWidth: '760px', margin: '0 auto' }}>
-      <style>{`.form-input:focus { border-color: rgba(232,85,10,0.5) !important; box-shadow: 0 0 0 3px rgba(232,85,10,0.07) !important; outline: none !important; } .form-input { color: #2b211a !important; } .form-input::placeholder { color: #8a7d72 !important; }`}</style>
+      <style>{`.form-input { color: #2b211a !important; background: #ffffff !important; -webkit-text-fill-color: #2b211a !important; caret-color: #e8550a !important; }
+.form-input:focus { border-color: rgba(232,85,10,0.5) !important; box-shadow: 0 0 0 3px rgba(232,85,10,0.07) !important; outline: none !important; }
+.form-input::placeholder { color: #8a7d72 !important; }
+.form-input:-webkit-autofill,
+.form-input:-webkit-autofill:hover,
+.form-input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0px 1000px #ffffff inset !important;
+  -webkit-text-fill-color: #2b211a !important;
+  border-color: #e8dccc !important;
+}`}</style>
 
       <div style={{ marginBottom: '2.5rem', textAlign: isAr ? 'right' : 'left' }}>
         <h1 className="section-title">{isAr ? 'التسجيل' : 'Registration'}</h1>
