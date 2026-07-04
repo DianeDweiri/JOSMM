@@ -58,7 +58,7 @@ body::after {
   z-index: 0;
 }
 
-main, nav, footer, section, header { position: relative; z-index: 1; }
+main, nav, footer, section, header, form, input, button, select, textarea, label { position: relative; z-index: 1; }
 
 .btn-glow {
   position: relative;
@@ -324,4 +324,10 @@ section, main, .card-warm, h1, h2, p {
   .founders-grid { grid-template-columns: repeat(2, 1fr) !important; }
   .degree-grid { grid-template-columns: repeat(2, 1fr) !important; }
   .membership-grid { grid-template-columns: repeat(2, 1fr) !important; }
+}
+
+input, textarea, select, button {
+  position: relative !important;
+  z-index: 10 !important;
+  pointer-events: auto !important;
 }
