@@ -37,7 +37,6 @@ function RecentSection({
       <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: '2rem', flexDirection: isAr ? 'row-reverse' : 'row' }}>
         <div style={{ textAlign: isAr ? 'right' : 'left' }}>
           <h2 className="section-title">{isAr ? titleAr : titleEn}</h2>
-          <div className="section-divider" />
         </div>
         <Link href={href} style={{
           color: 'var(--accent-orange)', textDecoration: 'none',
@@ -77,16 +76,14 @@ function RecentSection({
                   />
                 </div>
               ) : (
-                <div style={{ height: '120px', background: 'linear-gradient(135deg, rgba(232,85,10,0.07), rgba(200,57,30,0.03))', borderRadius: '1.25rem 1.25rem 0 0', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2.5rem' }}>
-                  {icon}
-                </div>
+                <div style={{ height: '120px', background: 'linear-gradient(135deg, rgba(232,85,10,0.07), rgba(200,57,30,0.03))', borderRadius: '1.25rem 1.25rem 0 0' }} />
               )}
               <div style={{ padding: '1.25rem', flex: 1, display: 'flex', flexDirection: 'column', textAlign: isAr ? 'right' : 'left' }}>
                 <h3 style={{ color: 'var(--text-primary)', fontWeight: 700, fontSize: '0.97rem', marginBottom: '0.5rem', lineHeight: 1.45 }}>
                   {isAr ? post.title_ar : post.title_en}
                 </h3>
                 {post.authors && (
-                  <p style={{ fontSize: '0.75rem', color: 'var(--accent-orange)', marginBottom: '0.4rem', fontWeight: 600 }}>✍️ {post.authors}</p>
+                  <p style={{ fontSize: '0.75rem', color: 'var(--accent-orange)', marginBottom: '0.4rem', fontWeight: 600 }}>{post.authors}</p>
                 )}
                 <p style={{ color: 'var(--text-muted)', fontSize: '0.825rem', lineHeight: 1.65, flex: 1 }}>
                   {isAr ? post.excerpt_ar : post.excerpt_en}
@@ -128,103 +125,43 @@ export default function HomePage() {
           100% { background-position: 200% center; }
         }
         .hero-title {
-          background: linear-gradient(135deg, #f5f0ee 0%, #e8550a 40%, #c8391e 70%, #f5f0ee 100%);
-          background-size: 200% auto;
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          background-clip: text;
-          animation: hero-fade 0.9s 0.1s ease both, shimmer 5s 1s linear infinite;
+          color: #0a0a0a;
+          animation: hero-fade 0.9s 0.1s ease both;
         }
       `}</style>
 
-      {/* ── HERO ── */}
-      <section style={{
-        minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center',
-        padding: '8rem 1.5rem 5rem', textAlign: 'center', position: 'relative',
-      }}>
-        <div style={{
-          position: 'absolute', top: '40%', left: '50%', transform: 'translate(-50%,-50%)',
-          width: '700px', height: '500px',
-          background: 'radial-gradient(ellipse, rgba(232,85,10,0.06) 0%, transparent 70%)',
-          pointerEvents: 'none',
-        }} />
-
-        <div style={{ maxWidth: '860px', width: '100%', position: 'relative', zIndex: 2 }}>
-          <div style={{
-            display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
-            padding: '0.4rem 1.2rem',
-            background: 'rgba(232,85,10,0.07)', border: '1px solid rgba(232,85,10,0.22)',
-            borderRadius: '9999px', marginBottom: '2rem',
-            animation: 'hero-fade 0.6s ease both',
-          }}>
-            <span style={{ fontSize: '0.75rem', color: 'var(--accent-orange)', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
-              🇯🇴 {isAr ? 'الأردن · جمعية علمية رسمية' : 'Jordan · Official Scientific Society'}
-            </span>
-          </div>
-
-          <h1 className="hero-title" style={{
-            fontSize: 'clamp(2rem, 5.5vw, 4.2rem)', fontWeight: 900,
-            lineHeight: 1.1, letterSpacing: '-0.03em', marginBottom: '1.5rem',
-          }}>
-            {isAr ? 'مرحباً بكم في الجمعية الأردنية للشهب والنيازك' : 'Welcome to the Jordanian Society for Meteors and Meteorites!'}
-          </h1>
-
-          <p style={{ fontSize: 'clamp(1rem, 2vw, 1.2rem)', color: 'var(--text-secondary)', lineHeight: 1.85, maxWidth: '720px', margin: '0 auto 1.25rem', animation: 'hero-fade 0.8s 0.3s ease both' }}>
-            {isAr ? 'نحن فخورون باختيارك الانضمام إلى رحلتنا العلمية لاستكشاف أسرار الفضاء وعالم الشهب والنيازك. تهدف جمعيتنا إلى نشر المعرفة الفلكية وتعزيز البحث العلمي في هذا المجال الرائع.' : 'We are proud that you have chosen to be part of our scientific journey to explore the mysteries of space and the world of meteors and meteorites. Our society aims to spread astronomical knowledge and promote scientific research in this fascinating field.'}
-          </p>
-
-          <p style={{ fontSize: 'clamp(1rem, 2vw, 1.2rem)', color: 'var(--text-secondary)', lineHeight: 1.85, maxWidth: '720px', margin: '0 auto 1.25rem', animation: 'hero-fade 0.8s 0.45s ease both' }}>
-            {isAr ? 'سواء كنت باحثاً أو مهتماً بالفضاء أو هاوياً يسعى لاكتشاف أسرار الكون، ستجد في جمعيتنا بيئة داعمة للدراسة والتعلم والابتكار.' : 'Whether you are a researcher, a space enthusiast, or an amateur eager to uncover the secrets of the universe, you will find in our society a nurturing environment for study, learning, and innovation.'}
-          </p>
-
-          <p style={{ fontSize: 'clamp(1rem, 2vw, 1.2rem)', color: 'var(--text-secondary)', lineHeight: 1.85, maxWidth: '720px', margin: '0 auto 2.5rem', animation: 'hero-fade 0.8s 0.6s ease both' }}>
-            {isAr ? 'نحن هنا لدعمك وتشجيعك على استكشاف الفضاء والتعرف على الظواهر الفلكية، فلا تتردد في المشاركة في فعالياتنا وأنشطتنا القادمة!' : "We are here to support and encourage you to explore space and learn about astronomical phenomena, so don't hesitate to participate in our upcoming events and activities!"}
-          </p>
-
-          <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap', animation: 'hero-fade 0.8s 0.75s ease both' }}>
-            <Link href={`/${locale}/registration`} className="btn-glow btn-primary" style={{ fontSize: '1rem', padding: '0.9rem 2.2rem' }}>
-              {isAr ? '✦ انضم إلينا' : '✦ Join Us'}
-            </Link>
-            <button onClick={() => scrollTo('about')} className="btn-glow btn-secondary" style={{ fontSize: '1rem', padding: '0.9rem 2.2rem' }}>
-              {isAr ? 'اعرف أكثر ↓' : 'Learn More ↓'}
-            </button>
-          </div>
-        </div>
-
-        <div style={{
-          position: 'absolute', bottom: '2rem', left: '50%', transform: 'translateX(-50%)',
-          display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.4rem',
-          opacity: 0.4, animation: 'float 3s ease-in-out infinite',
-        }}>
-          <div style={{ width: '1px', height: '40px', background: 'linear-gradient(180deg, transparent, var(--accent-orange))' }} />
-          <div style={{ width: '5px', height: '5px', borderRadius: '50%', background: 'var(--accent-orange)' }} />
-        </div>
-      </section>
-
-      {/* ── GROUP PHOTO ── */}
-      <section style={{ padding: '2rem 1.5rem 1rem', maxWidth: '1100px', margin: '0 auto' }}>
-        <div className="card-warm" style={{ padding: '0.75rem', overflow: 'hidden' }}>
+      {/* ── HERO + PHOTO ── */}
+      <section style={{ position: 'relative', paddingTop: '0' }}>
+        <div style={{ position: 'relative', width: '100%', overflow: 'hidden' }}>
           <img
             src="/josmm-group.png"
             alt={isAr ? 'أعضاء الجمعية الأردنية للشهب والنيازك' : 'JOSMM Society Members'}
             style={{
               width: '100%',
               height: 'auto',
-              borderRadius: '1rem',
               display: 'block',
             }}
           />
+          <div style={{
+            position: 'absolute', top: '19%', left: '50%', transform: 'translateX(-50%)',
+            width: '90%', maxWidth: '900px', textAlign: 'center', zIndex: 2,
+          }}>
+            <h1 className="hero-title" style={{
+              fontSize: 'clamp(1.6rem, 5vw, 3.6rem)', fontWeight: 900,
+              lineHeight: 1.15, letterSpacing: '-0.03em',
+              color: '#ffffff', textShadow: '0 2px 14px rgba(0,0,0,0.5)',
+            }}>
+              {isAr ? 'مرحباً بكم في الجمعية الأردنية للشهب والنيازك' : 'Welcome to the Jordanian Society for Meteors and Meteorites!'}
+            </h1>
+          </div>
         </div>
       </section>
-
       {/* ── ABOUT ── */}
       <section id="about" style={{ padding: '6rem 1.5rem 3rem', maxWidth: '960px', margin: '0 auto' }}>
-        <div style={{ textAlign: isAr ? 'right' : 'left', marginBottom: '2.5rem' }}>
+        <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
           <h2 className="section-title">{isAr ? 'عن الجمعية' : 'About the Society'}</h2>
-          <div className="section-divider" />
         </div>
         <div className="card-warm" style={{ padding: '2.5rem' }}>
-          <div style={{ fontSize: '2.5rem', marginBottom: '1.25rem' }}>🏛️</div>
           <p style={{ color: 'var(--text-secondary)', lineHeight: 1.9, fontSize: '1.05rem', marginBottom: '1.25rem', textAlign: isAr ? 'right' : 'left' }}>
             {isAr ? 'الجمعية الأردنية للشهب والنيازك هي منظمة علمية غير ربحية تأسست بهدف تعزيز الوعي الفلكي ونشر المعرفة العلمية المتعلقة بالشهب والنيازك في المملكة الأردنية الهاشمية والعالم العربي.' : 'The Jordanian Society for Meteors and Meteorites is a non-profit scientific organization founded with the aim of promoting astronomical awareness and spreading scientific knowledge related to meteors and meteorites in the Hashemite Kingdom of Jordan and the Arab world.'}
           </p>
@@ -239,9 +176,8 @@ export default function HomePage() {
 
       {/* ── GOALS ── */}
       <section id="goals" style={{ padding: '3rem 1.5rem', maxWidth: '960px', margin: '0 auto' }}>
-        <div style={{ textAlign: isAr ? 'right' : 'left', marginBottom: '2.5rem' }}>
+        <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
           <h2 className="section-title">{isAr ? 'أهدافنا' : 'Our Goals'}</h2>
-          <div className="section-divider" />
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.25rem' }}>
           {[
@@ -263,14 +199,13 @@ export default function HomePage() {
 
       {/* ── PRESIDENT ── */}
       <section id="president" style={{ padding: '3rem 1.5rem', maxWidth: '960px', margin: '0 auto' }}>
-        <div style={{ textAlign: isAr ? 'right' : 'left', marginBottom: '2.5rem' }}>
+        <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
           <h2 className="section-title">{isAr ? 'كلمة الرئيس' : "President's Message"}</h2>
-          <div className="section-divider" />
         </div>
         <div className="card-warm" style={{ padding: '2.5rem' }}>
           <div style={{ display: 'flex', flexDirection: isAr ? 'row-reverse' : 'row', gap: '2.5rem', flexWrap: 'wrap', alignItems: 'flex-start' }} className="president-inner">
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.75rem', flexShrink: 0 }}>
-              <div style={{ width: '140px', height: '140px', borderRadius: '50%', border: '3px solid rgba(232,85,10,0.35)', overflow: 'hidden', boxShadow: '0 0 30px rgba(232,85,10,0.15)' }}>
+              <div style={{ width: '140px', height: '140px', borderRadius: '50%', border: '3px solid #e8550a', overflow: 'hidden' }}>
                 <img src="/awni-Kh.jpg" alt="Dr. Awni Al-Khasawneh" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               </div>
               <div style={{ textAlign: 'center' }}>
@@ -350,9 +285,8 @@ export default function HomePage() {
 
       {/* ── FOUNDERS ── */}
       <section id="founders" style={{ padding: '3rem 1.5rem 5rem', maxWidth: '960px', margin: '0 auto' }}>
-        <div style={{ textAlign: isAr ? 'right' : 'left', marginBottom: '2.5rem' }}>
+        <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
           <h2 className="section-title">{isAr ? 'المؤسسون' : 'Founders'}</h2>
-          <div className="section-divider" />
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '1.25rem' }}>
           {[
@@ -372,11 +306,11 @@ export default function HomePage() {
             <div key={i} className="card-warm" style={{ padding: '1.5rem', textAlign: 'center' }}>
               <div style={{
                 width: '56px', height: '56px', borderRadius: '50%',
-                border: '2px solid rgba(232,85,10,0.25)',
-                background: 'linear-gradient(135deg, rgba(232,85,10,0.1), rgba(200,57,30,0.05))',
+                border: '1px solid #e0e0e0',
+                background: '#f5f5f5',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 margin: '0 auto 1rem',
-                color: 'var(--accent-orange)',
+                color: '#6b6b6b',
               }}>
                 <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                   <circle cx="12" cy="8" r="4"/>
@@ -386,7 +320,7 @@ export default function HomePage() {
               <div style={{ fontWeight: 700, color: 'var(--text-primary)', fontSize: '0.88rem', marginBottom: '0.35rem', lineHeight: 1.4 }}>
                 {isAr ? founder.ar : founder.en}
               </div>
-              <div style={{ fontSize: '0.75rem', color: 'var(--accent-orange)', fontWeight: 500 }}>
+              <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 500 }}>
                 {isAr ? founder.title_ar : founder.title_en}
               </div>
             </div>

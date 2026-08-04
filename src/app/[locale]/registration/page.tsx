@@ -122,7 +122,6 @@ export default function RegistrationPage() {
   if (status === 'success') return (
     <main style={{ minHeight: '100vh', padding: '8rem 1.5rem 6rem', maxWidth: '680px', margin: '0 auto', display: 'flex', alignItems: 'center' }}>
       <div className="card-warm" style={{ padding: '3.5rem', textAlign: 'center', width: '100%' }}>
-        <div style={{ fontSize: '4rem', marginBottom: '1.25rem' }}>🎉</div>
         <h2 style={{ color: 'var(--text-primary)', fontWeight: 700, fontSize: '1.4rem', marginBottom: '0.75rem' }}>
           {isAr ? 'تم تقديم طلبك بنجاح!' : 'Application Submitted!'}
         </h2>
@@ -137,7 +136,6 @@ export default function RegistrationPage() {
     <main style={{ minHeight: '100vh', padding: '8rem 1.5rem 6rem', maxWidth: '760px', margin: '0 auto' }}>
       <div style={{ marginBottom: '2.5rem', textAlign: isAr ? 'right' : 'left' }}>
         <h1 className="section-title">{isAr ? 'التسجيل' : 'Registration'}</h1>
-        <div className="section-divider" />
         <p style={{ color: 'var(--text-muted)', marginTop: '0.75rem', fontSize: '0.95rem' }}>
           {isAr ? 'يرجى ملء جميع الحقول المطلوبة *' : 'Please fill all required fields *'}
         </p>
@@ -386,7 +384,7 @@ export default function RegistrationPage() {
               border: '1px solid rgba(200,57,30,0.2)', borderRadius: '0.65rem',
               color: '#c8391e', fontSize: '0.875rem', textAlign: isAr ? 'right' : 'left',
             }}>
-              ⚠️ {errorMsg}
+              {errorMsg}
             </div>
           )}
 
@@ -396,7 +394,7 @@ export default function RegistrationPage() {
             style={{ width: '100%', justifyContent: 'center', fontSize: '1rem', padding: '0.95rem', opacity: status === 'loading' ? 0.7 : 1 }}>
             {status === 'loading'
               ? (isAr ? 'جارٍ الإرسال...' : 'Submitting...')
-              : (isAr ? '✦ إرسال الطلب' : '✦ Submit Application')}
+              : (isAr ? 'إرسال الطلب' : 'Submit Application')}
           </button>
 
         </div>

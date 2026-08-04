@@ -37,10 +37,10 @@ export default function Navbar() {
     <nav style={{
       position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100,
       transition: 'all 0.4s ease',
-      background: scrolled ? 'rgba(250,246,241,0.92)' : 'transparent',
+      background: '#0a0a0a',
       backdropFilter: scrolled ? 'blur(20px)' : 'none',
-      borderBottom: scrolled ? '1px solid rgba(232,85,10,0.12)' : '1px solid transparent',
-      padding: scrolled ? '0.5rem 0' : '1rem 0',
+      borderBottom: scrolled ? '1px solid rgba(232,85,10,0.25)' : '1px solid rgba(255,255,255,0.08)',
+      padding: scrolled ? '0.5rem 0' : '0.85rem 0',
     }}>
       <div style={{
         maxWidth: '1280px', margin: '0 auto', padding: '0 1rem',
@@ -51,17 +51,16 @@ export default function Navbar() {
         {/* Logo */}
         <Link href={`/${locale}`} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', textDecoration: 'none', flexShrink: 1, minWidth: 0, overflow: 'hidden' }}>
           <div style={{
-            width: '42px', height: '42px', borderRadius: '50%', overflow: 'hidden', flexShrink: 0,
+            width: '62px', height: '62px', borderRadius: '50%', overflow: 'hidden', flexShrink: 0,
             background: 'rgba(255,255,255,0.95)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            boxShadow: '0 0 22px rgba(232,85,10,0.45)',
-            animation: 'pulse-glow 3s ease-in-out infinite', padding: '4px',
+            padding: '6px',
           }}>
             <img src="/JO.svg.png"
               alt="JOSMM Logo" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.1rem' }}>
-            <span style={{ fontWeight: 800, fontSize: '0.78rem', color: '#2b211a', lineHeight: 1.2 }}>
+            <span style={{ fontWeight: 800, fontSize: '0.82rem', color: '#ffffff', lineHeight: 1.2 }}>
               Jordanian Society for Meteors and Meteorites
             </span>
             <span style={{ fontWeight: 700, fontSize: '0.78rem', color: 'var(--accent-orange)', lineHeight: 1.2, fontFamily: 'var(--font-ar)' }}>
@@ -79,7 +78,7 @@ export default function Navbar() {
             onMouseEnter={() => setAboutOpen(true)}
             onMouseLeave={() => setAboutOpen(false)}
           >
-            <button className="nav-link" style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+            <button className="nav-link" style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', color: '#ffffff' }}>
               {t('about')}
               <ChevronDown size={14} style={{ transition: 'transform 0.3s', transform: aboutOpen ? 'rotate(180deg)' : 'rotate(0deg)' }} />
             </button>
@@ -133,18 +132,20 @@ export default function Navbar() {
           {/* Language switcher */}
           <Link href={`/${otherLocale}`} style={{
             display: 'flex', alignItems: 'center', gap: '0.3rem',
-            color: 'var(--accent-orange)', textDecoration: 'none',
+            color: '#ffffff', textDecoration: 'none',
             fontSize: '0.85rem', fontWeight: 600, padding: '0.4rem 0.75rem',
-            borderRadius: '9999px', border: '1px solid rgba(232,85,10,0.3)',
+            borderRadius: '9999px', border: '1px solid rgba(255,255,255,0.3)',
             transition: 'all 0.3s ease', marginLeft: '0.25rem',
           }}
             onMouseEnter={e => {
               (e.currentTarget as HTMLElement).style.background = 'rgba(232,85,10,0.1)';
               (e.currentTarget as HTMLElement).style.borderColor = 'rgba(232,85,10,0.6)';
+              (e.currentTarget as HTMLElement).style.color = '#e8550a';
             }}
             onMouseLeave={e => {
               (e.currentTarget as HTMLElement).style.background = 'transparent';
-              (e.currentTarget as HTMLElement).style.borderColor = 'rgba(232,85,10,0.3)';
+              (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.3)';
+              (e.currentTarget as HTMLElement).style.color = '#ffffff';
             }}
           >
             <Globe size={14} />
@@ -154,7 +155,7 @@ export default function Navbar() {
 
         {/* Mobile button */}
         <button onClick={() => setMenuOpen(!menuOpen)} className="mobile-menu-btn"
-          style={{ background: 'rgba(232,85,10,0.08)', border: '1px solid rgba(232,85,10,0.2)', borderRadius: '0.6rem', color: 'var(--accent-orange)', cursor: 'pointer', padding: '0.5rem', flexShrink: 0, zIndex: 150, position: 'relative' }}>
+          style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.25)', borderRadius: '0.6rem', color: '#ffffff', cursor: 'pointer', padding: '0.5rem', flexShrink: 0, zIndex: 150, position: 'relative' }}>
           {menuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
