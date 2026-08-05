@@ -39,20 +39,22 @@ function RecentSection({
           <h2 className="section-title">{isAr ? titleAr : titleEn}</h2>
         </div>
         <Link href={href} style={{
-          color: 'var(--accent-orange)', textDecoration: 'none',
+          color: 'var(--text-primary)', textDecoration: 'none',
           fontSize: '0.875rem', fontWeight: 600,
           display: 'flex', alignItems: 'center', gap: '0.3rem',
-          border: '1px solid rgba(232,85,10,0.25)',
+          border: '1px solid #e0e0e0',
           padding: '0.45rem 1rem', borderRadius: '9999px',
           transition: 'all 0.25s ease',
         }}
           onMouseEnter={e => {
             (e.currentTarget as HTMLElement).style.background = 'rgba(232,85,10,0.08)';
             (e.currentTarget as HTMLElement).style.borderColor = 'rgba(232,85,10,0.5)';
+            (e.currentTarget as HTMLElement).style.color = '#e8550a';
           }}
           onMouseLeave={e => {
             (e.currentTarget as HTMLElement).style.background = 'transparent';
-            (e.currentTarget as HTMLElement).style.borderColor = 'rgba(232,85,10,0.25)';
+            (e.currentTarget as HTMLElement).style.borderColor = '#e0e0e0';
+            (e.currentTarget as HTMLElement).style.color = 'var(--text-primary)';
           }}
         >
           {isAr ? '← عرض الكل' : 'View All →'}
@@ -108,6 +110,7 @@ function RecentSection({
 export default function HomePage() {
   const locale = useLocale();
   const isAr = locale === 'ar';
+  const [presidentExpanded, setPresidentExpanded] = useState(false);
 
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
@@ -120,10 +123,6 @@ export default function HomePage() {
           from { opacity: 0; transform: translateY(40px); }
           to { opacity: 1; transform: translateY(0); }
         }
-        @keyframes shimmer {
-          0% { background-position: -200% center; }
-          100% { background-position: 200% center; }
-        }
         .hero-title {
           color: #0a0a0a;
           animation: hero-fade 0.9s 0.1s ease both;
@@ -131,9 +130,10 @@ export default function HomePage() {
       `}</style>
 
       {/* ── HERO + PHOTO ── */}
-      <section style={{ position: 'relative', paddingTop: '0' }}>
-        <div style={{ position: 'relative', width: '100%', overflow: 'hidden' }}>
+      <section className="hero-photo-section" style={{ position: 'relative', paddingTop: '0' }}>
+        <div className="hero-photo-frame" style={{ position: 'relative', width: '100%', overflow: 'hidden' }}>
           <img
+            className="hero-photo-img"
             src="/josmm-group.png"
             alt={isAr ? 'أعضاء الجمعية الأردنية للشهب والنيازك' : 'JOSMM Society Members'}
             style={{
@@ -142,7 +142,7 @@ export default function HomePage() {
               display: 'block',
             }}
           />
-          <div style={{
+          <div className="hero-title-wrap" style={{
             position: 'absolute', top: '19%', left: '50%', transform: 'translateX(-50%)',
             width: '90%', maxWidth: '900px', textAlign: 'center', zIndex: 2,
           }}>
@@ -236,6 +236,8 @@ export default function HomePage() {
                   : 'The idea of founding this society stemmed from the combined efforts of academics and specialized researchers who believe in the vital role of science in the progress and development of society. Through this society, we aim to support research and specialized studies on meteors and meteorites, with a focus on their environmental and scientific impacts. Our top priority is to elevate scientific awareness among new generations through educational programs and workshops designed for children and youth. These initiatives will help cultivate a culture that values these celestial phenomena.'}
               </p>
 
+              {presidentExpanded && (
+                <>
               <p style={{ color: 'var(--text-secondary)', lineHeight: 1.9, fontSize: '1.02rem', marginBottom: '1.25rem' }}>
                 {isAr
                   ? 'نؤمن إيماناً راسخاً بأهمية بناء قاعدة معرفية شاملة لتوثيق الأحداث الفلكية. لذلك، ستعمل الجمعية على تسجيل الشهب والنيازك التي تسقط في الأردن، بالتعاون مع الجهات الحكومية مثل وزارات البيئة والثقافة والتعليم. هذا التعاون سيساهم في وضع سياسات موحدة وهيئات تنسيقية بين المؤسسات المحلية والدولية ذات الصلة. ويمثل هذا المشروع خطوة مهمة نحو تطوير مرجع علمي شامل للباحثين والمهتمين على حد سواء.'
@@ -271,6 +273,20 @@ export default function HomePage() {
                   ? 'شكراً لدعمكم وتشجيعكم. نأمل أن تُشعل هذه المنصة شغفكم بهذا المجال الرائع، مجال علم الفلك. والسلام عليكم ورحمة الله وبركاته.'
                   : 'Thank you for your support and encouragement. We hope this platform ignites your passion for the fascinating field of astronomy. Peace, mercy, and blessings be upon you.'}
               </p>
+                </>
+              )}
+
+              <button
+                type="button"
+                onClick={() => setPresidentExpanded(!presidentExpanded)}
+                style={{
+                  background: 'none', border: 'none', cursor: 'pointer', padding: 0,
+                  color: 'var(--accent-orange)', fontWeight: 600, fontSize: '0.9rem',
+                  marginBottom: '1.5rem', display: 'block',
+                }}
+              >
+                {presidentExpanded ? (isAr ? 'عرض أقل ↑' : 'Show Less ↑') : (isAr ? 'قراءة المزيد ↓' : 'Read More ↓')}
+              </button>
 
               <div style={{ fontWeight: 700, color: 'var(--text-primary)', fontSize: '0.95rem', paddingTop: '1rem', borderTop: '1px solid var(--border-warm)' }}>
                 {isAr ? 'د. عوني محمد الخصاونة' : 'Dr. Awni Mohammed Al-Khasawneh'}

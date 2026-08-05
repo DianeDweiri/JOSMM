@@ -45,7 +45,6 @@ export default function ArticlesPage() {
 
       <div style={{ marginBottom: '3.5rem', textAlign: isAr ? 'right' : 'left' }}>
         <h1 className="section-title">{isAr ? 'المقالات' : 'Articles'}</h1>
-        <div className="section-divider" />
         <p style={{ color: 'var(--text-muted)', marginTop: '1rem', fontSize: '1rem' }}>
           {isAr ? 'أحدث المقالات العلمية في عالم الشهب والنيازك' : 'Latest scientific articles in the world of meteors and meteorites'}
         </p>
@@ -54,12 +53,11 @@ export default function ArticlesPage() {
       {loading ? (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '1.5rem' }}>
           {[1,2,3].map(i => (
-            <div key={i} className="card-warm" style={{ height: '320px', opacity: 0.4, animation: 'pulse-glow 2s infinite' }} />
+            <div key={i} className="card-warm" style={{ height: '320px', opacity: 0.4 }} />
           ))}
         </div>
       ) : articles.length === 0 ? (
         <div className="card-warm" style={{ padding: '4rem', textAlign: 'center' }}>
-          <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>📰</div>
           <p style={{ color: 'var(--text-muted)', fontSize: '1.1rem' }}>
             {isAr ? 'لا توجد مقالات بعد' : 'No articles yet'}
           </p>
@@ -77,9 +75,7 @@ export default function ArticlesPage() {
                   />
                 </div>
               ) : (
-                <div style={{ height: '160px', background: 'linear-gradient(135deg, rgba(232,85,10,0.08), rgba(200,57,30,0.04))', borderRadius: '1.25rem 1.25rem 0 0', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '3rem' }}>
-                  📰
-                </div>
+                <div style={{ height: '160px', background: 'linear-gradient(135deg, rgba(232,85,10,0.08), rgba(200,57,30,0.04))', borderRadius: '1.25rem 1.25rem 0 0' }} />
               )}
               <div style={{ padding: '1.5rem', flex: 1, display: 'flex', flexDirection: 'column', textAlign: isAr ? 'right' : 'left' }}>
                 <h3 style={{ color: 'var(--text-primary)', fontWeight: 700, fontSize: '1.05rem', marginBottom: '0.75rem', lineHeight: 1.4 }}>

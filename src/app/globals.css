@@ -140,14 +140,6 @@ main, nav, footer, section, header, form, input, button, select, textarea, label
 ::-webkit-scrollbar-thumb { background: #1e2d3d; border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: #e8550a; }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
-}
-@keyframes twinkle-field {
-  0% { opacity: 0.6; }
-  100% { opacity: 1; }
-}
 @keyframes slide-up {
   from { opacity: 0; transform: translateY(30px); }
   to { opacity: 1; transform: translateY(0); }
@@ -156,14 +148,7 @@ main, nav, footer, section, header, form, input, button, select, textarea, label
   from { opacity: 0; }
   to { opacity: 1; }
 }
-@keyframes shimmer {
-  0% { background-position: -200% center; }
-  100% { background-position: 200% center; }
-}
 
-.animate-float { animation: float 7s ease-in-out infinite; }
-.animate-slide-up { animation: slide-up 0.7s ease forwards; }
-.animate-fade-in { animation: fade-in 0.5s ease forwards; }
 
 html, body {
   max-width: 100vw;
@@ -203,6 +188,19 @@ section, main, .card-warm, h1, h2, p {
   /* Hero */
   section { padding-left: 1rem !important; padding-right: 1rem !important; }
 
+  /* Hero+photo image must stay edge-to-edge, override the generic section padding above */
+  .hero-photo-section { padding-left: 0 !important; padding-right: 0 !important; }
+
+  /* Hero image fills the screen on mobile, cropped to cover, like a proper hero banner */
+  .hero-photo-frame {
+    height: 100vh !important;
+    height: -webkit-fill-available !important;
+    height: 100dvh !important;
+    display: block !important;
+    margin: 0 !important;
+  }
+  .hero-photo-img { width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center 15% !important; display: block !important; }
+
   /* Registration form — stack grid columns */
   .reg-grid-2 { grid-template-columns: 1fr !important; }
 
@@ -221,6 +219,9 @@ section, main, .card-warm, h1, h2, p {
 
   /* Founders grid */
   .founders-grid { grid-template-columns: repeat(2, 1fr) !important; }
+
+  /* Hero title — push down further so it clears the fixed navbar on mobile */
+  .hero-title-wrap { top: 27% !important; }
 
   /* Sky map height */
   .skymap-frame { height: 60vh !important; min-height: 380px !important; }

@@ -32,7 +32,6 @@ export default function SkyMapPage() {
         <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem', flexDirection: isAr ? 'row-reverse' : 'row' }}>
           <div style={{ textAlign: isAr ? 'right' : 'left' }}>
             <h1 className="section-title">{isAr ? 'خريطة السماء المباشرة' : 'Live Sky Map'}</h1>
-            <div className="section-divider" />
             <p style={{ color: 'var(--text-muted)', marginTop: '0.75rem', fontSize: '0.95rem', lineHeight: 1.6 }}>
               {isAr
                 ? 'استكشف السماء الحقيقية فوق عمّان، الأردن — الآن، في الوقت الفعلي'
@@ -43,19 +42,19 @@ export default function SkyMapPage() {
           {/* Info badges */}
           <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', justifyContent: isAr ? 'flex-start' : 'flex-end' }}>
             {[
-              { icon: '📍', text: isAr ? 'عمّان، الأردن' : 'Amman, Jordan' },
-              { icon: '🔴', text: isAr ? 'مباشر' : 'Live' },
-              { icon: '🌠', text: isAr ? 'شهب ونجوم' : 'Meteors & Stars' },
+              { text: isAr ? 'عمّان، الأردن' : 'Amman, Jordan' },
+              { text: isAr ? 'مباشر' : 'Live' },
+              { text: isAr ? 'شهب ونجوم' : 'Meteors & Stars' },
             ].map((b, i) => (
               <div key={i} style={{
                 display: 'flex', alignItems: 'center', gap: '0.35rem',
                 padding: '0.35rem 0.85rem',
-                background: 'rgba(232,85,10,0.07)',
-                border: '1px solid rgba(232,85,10,0.2)',
+                background: '#f5f5f5',
+                border: '1px solid #e0e0e0',
                 borderRadius: '9999px',
                 fontSize: '0.78rem', color: 'var(--text-secondary)', fontWeight: 500,
               }}>
-                {b.icon} {b.text}
+                {b.text}
               </div>
             ))}
           </div>
@@ -70,7 +69,7 @@ export default function SkyMapPage() {
         <div style={{
           position: 'relative', borderRadius: '1.25rem', overflow: 'hidden',
           border: '1px solid rgba(232,85,10,0.18)',
-          boxShadow: '0 0 60px rgba(232,85,10,0.08), 0 30px 80px rgba(0,0,0,0.5)',
+          boxShadow: '0 4px 20px rgba(0,0,0,0.15)',
           height: 'calc(100vh - 280px)', minHeight: '520px',
         }}>
           {/* Loading state */}
@@ -107,16 +106,15 @@ export default function SkyMapPage() {
           gap: '0.75rem', marginTop: '1.25rem',
         }}>
           {[
-            { icon: '🖱️', en: 'Drag to look around the sky', ar: 'اسحب للتجول في السماء' },
-            { icon: '🔍', en: 'Scroll to zoom in on objects', ar: 'استخدم التمرير للتكبير' },
-            { icon: '⭐', en: 'Click any star to identify it', ar: 'انقر على أي نجم للتعرف عليه' },
-            { icon: '📅', en: 'Change date to see past/future sky', ar: 'غيّر التاريخ لرؤية سماء الماضي أو المستقبل' },
+            { en: 'Drag to look around the sky', ar: 'اسحب للتجول في السماء' },
+            { en: 'Scroll to zoom in on objects', ar: 'استخدم التمرير للتكبير' },
+            { en: 'Click any star to identify it', ar: 'انقر على أي نجم للتعرف عليه' },
+            { en: 'Change date to see past/future sky', ar: 'غيّر التاريخ لرؤية سماء الماضي أو المستقبل' },
           ].map((tip, i) => (
             <div key={i} className="card-warm" style={{
               padding: '0.85rem 1rem', display: 'flex', alignItems: 'center',
-              gap: '0.6rem', flexDirection: isAr ? 'row-reverse' : 'row',
+              flexDirection: isAr ? 'row-reverse' : 'row',
             }}>
-              <span style={{ fontSize: '1.2rem', flexShrink: 0 }}>{tip.icon}</span>
               <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', textAlign: isAr ? 'right' : 'left' }}>
                 {isAr ? tip.ar : tip.en}
               </span>

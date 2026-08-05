@@ -109,7 +109,7 @@ export default function Navbar() {
                   }}
                   onMouseLeave={e => {
                     (e.currentTarget as HTMLElement).style.background = 'transparent';
-                    (e.currentTarget as HTMLElement).style.color = 'rgba(245,240,238,0.8)';
+                    (e.currentTarget as HTMLElement).style.color = 'rgba(43,33,26,0.75)';
                     (e.currentTarget as HTMLElement).style.paddingLeft = '0.9rem';
                   }}
                 >
@@ -168,8 +168,8 @@ export default function Navbar() {
           left: 0,
           right: 0,
           width: '100%',
-          background: 'rgba(255,255,255,0.98)', backdropFilter: 'blur(20px)',
-          borderTop: '1px solid rgba(232,85,10,0.12)',
+          background: '#0a0a0a', backdropFilter: 'blur(20px)',
+          borderTop: '1px solid rgba(255,255,255,0.1)',
           padding: '1rem 1.5rem 1.5rem',
           display: 'flex', flexDirection: 'column', gap: '0.1rem',
           animation: 'slide-up 0.3s ease forwards',
@@ -191,8 +191,8 @@ export default function Navbar() {
           ].map(({ label, href }) => (
             <Link key={href} href={href} onClick={() => setMenuOpen(false)} style={{
               display: 'block', padding: '0.8rem 0.5rem',
-              color: 'rgba(43,33,26,0.85)', textDecoration: 'none',
-              fontSize: '1rem', borderBottom: '1px solid rgba(232,85,10,0.07)',
+              color: 'rgba(255,255,255,0.9)', textDecoration: 'none',
+              fontSize: '1rem', borderBottom: '1px solid rgba(255,255,255,0.08)',
             }}>{label}</Link>
           ))}
           <div style={{ marginTop: '1rem', display: 'flex', gap: '0.75rem' }}>

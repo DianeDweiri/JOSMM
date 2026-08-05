@@ -63,7 +63,6 @@ export default function ContactPage() {
       {/* Header */}
       <div style={{ marginBottom: '3.5rem', textAlign: isAr ? 'right' : 'left' }}>
         <h1 className="section-title">{isAr ? 'تواصل معنا' : 'Contact Us'}</h1>
-        <div className="section-divider" />
         <p style={{ color: 'var(--text-muted)', marginTop: '1rem', fontSize: '1rem', lineHeight: 1.7 }}>
           {isAr
             ? 'نحن هنا للإجابة على استفساراتكم ومساعدتكم في الانضمام إلى عائلة الجمعية'
