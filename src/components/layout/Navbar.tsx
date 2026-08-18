@@ -24,6 +24,7 @@ export default function Navbar() {
     { key: 'aboutSub.goals', href: `/${locale}#goals` },
     { key: 'aboutSub.president', href: `/${locale}#president` },
     { key: 'aboutSub.founders', href: `/${locale}#founders` },
+    { key: 'aboutSub.board', href: `/${locale}#board` },
   ];
 
   const navLinks = [
@@ -184,6 +185,7 @@ export default function Navbar() {
             { label: t('aboutSub.goals'), href: `/${locale}#goals` },
             { label: t('aboutSub.president'), href: `/${locale}#president` },
             { label: t('aboutSub.founders'), href: `/${locale}#founders` },
+            { label: t('aboutSub.board'), href: `/${locale}#board` },
             { label: t('articles'), href: `/${locale}/articles` },
             { label: t('news'), href: `/${locale}/news` },
             { label: t('research'), href: `/${locale}/research` },

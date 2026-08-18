@@ -344,6 +344,50 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ── BOARD OF DIRECTORS ── */}
+      <section id="board" style={{ padding: '3rem 1.5rem 5rem', maxWidth: '960px', margin: '0 auto' }}>
+        <div style={{ textAlign: 'center', marginBottom: '1rem' }}>
+          <h2 className="section-title">{isAr ? 'الهيئة الإدارية' : 'Board of Directors'}</h2>
+        </div>
+        <p style={{ textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '2.5rem' }}>
+          {isAr ? 'الهيئة الإدارية المنتخبة بتاريخ 18/6/2025' : 'Elected Board — June 18, 2025'}
+        </p>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '1.25rem' }}>
+          {[
+            { ar: 'الدكتور عوني محمد صالح الخصاونة', en: 'Dr. Awni Mohammad Saleh Al-Khasawneh', title_ar: 'رئيس الجمعية', title_en: 'President' },
+            { ar: 'الدكتور أحمد عبد الحليم أحمد الملاعبة', en: 'Dr. Ahmad Abd Al-Haleem Ahmad Al-Malaabeh', title_ar: 'نائب الرئيس', title_en: 'Vice President' },
+            { ar: 'تغريد أحمد القدحات', en: 'Taghrid Ahmad Al-Qudahat', title_ar: 'أمينة السر', title_en: 'Secretary' },
+            { ar: 'دلال خالد محمد اللالا', en: 'Dalal Khaled Mohammad Al-Lala', title_ar: 'أمينة الصندوق', title_en: 'Treasurer' },
+            { ar: 'الدكتور محمد فهد الغرايبة', en: 'Dr. Mohammad Fahd Al-Gharaibeh', title_ar: 'عضو هيئة إدارية', title_en: 'Board Member' },
+            { ar: 'الدكتور سطام سالم الشقور', en: 'Dr. Sattam Salem Al-Shaqour', title_ar: 'عضو هيئة إدارية', title_en: 'Board Member' },
+            { ar: 'صهيب جمعة السليحات', en: 'Sohaib Juma Al-Sulehat', title_ar: 'عضو هيئة إدارية', title_en: 'Board Member' },
+            { ar: 'مجد العبيدات', en: 'Majd Al-Obeidat', title_ar: 'عضو احتياط', title_en: 'Reserve Member' },
+          ].map((member, i) => (
+            <div key={i} className="card-warm" style={{ padding: '1.5rem', textAlign: 'center' }}>
+              <div style={{
+                width: '56px', height: '56px', borderRadius: '50%',
+                border: '1px solid #e0e0e0',
+                background: '#f5f5f5',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                margin: '0 auto 1rem',
+                color: '#6b6b6b',
+              }}>
+                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="8" r="4"/>
+                  <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+                </svg>
+              </div>
+              <div style={{ fontWeight: 700, color: 'var(--text-primary)', fontSize: '0.88rem', marginBottom: '0.35rem', lineHeight: 1.4 }}>
+                {isAr ? member.ar : member.en}
+              </div>
+              <div style={{ fontSize: '0.75rem', color: 'var(--accent-orange)', fontWeight: 600 }}>
+                {isAr ? member.title_ar : member.title_en}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* ── RECENT FEED ── */}
       <div style={{ borderTop: '1px solid rgba(30,45,61,0.6)' }}>
         <RecentSection titleEn="Latest News" titleAr="آخر الأخبار" icon="📡" table="news" href={`/${locale}/news`} isAr={isAr} />
