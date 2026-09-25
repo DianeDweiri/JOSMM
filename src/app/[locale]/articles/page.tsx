@@ -12,6 +12,7 @@ interface Article {
   excerpt_en: string;
   excerpt_ar: string;
   image_url: string;
+  video_url?: string;
   author: string;
   published_at: string;
 }
@@ -68,11 +69,31 @@ export default function ArticlesPage() {
             <Link key={article.id} href={`/${locale}/articles/${article.id}`} className="card-warm article-card"
               style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column', animationDelay: `${i * 0.1}s` }}>
               {article.image_url ? (
-                <div style={{ height: '200px', overflow: 'hidden', borderRadius: '1.25rem 1.25rem 0 0' }}>
-                  <img src={article.image_url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.4s ease' }}
-                    onMouseEnter={e => (e.currentTarget.style.transform = 'scale(1.05)')}
-                    onMouseLeave={e => (e.currentTarget.style.transform = 'scale(1)')}
-                  />
+                <div style={{ position: 'relative' }}>
+                  <div style={{ height: '200px', overflow: 'hidden', borderRadius: '1.25rem 1.25rem 0 0' }}>
+                    <img src={article.image_url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.4s ease' }}
+                      onMouseEnter={e => (e.currentTarget.style.transform = 'scale(1.05)')}
+                      onMouseLeave={e => (e.currentTarget.style.transform = 'scale(1)')}
+                    />
+                  </div>
+                  {article.video_url && (
+                    <div style={{
+                      position: 'absolute', top: '50%', left: '50%',
+                      transform: 'translate(-50%, -50%)',
+                      width: '52px', height: '52px', borderRadius: '50%',
+                      background: 'rgba(0,0,0,0.55)', backdropFilter: 'blur(4px)',
+                      display: 'flex', alignItems: 'center', justifyContent: 'center',
+                      pointerEvents: 'none',
+                    }}>
+                      <div style={{
+                        width: 0, height: 0,
+                        borderTop: '9px solid transparent',
+                        borderBottom: '9px solid transparent',
+                        borderLeft: '14px solid white',
+                        marginLeft: '3px',
+                      }} />
+                    </div>
+                  )}
                 </div>
               ) : (
                 <div style={{ height: '160px', background: 'linear-gradient(135deg, rgba(232,85,10,0.08), rgba(200,57,30,0.04))', borderRadius: '1.25rem 1.25rem 0 0' }} />

@@ -6,6 +6,7 @@ import { useParams } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 import Link from 'next/link';
 import RenderContent from '@/components/ui/RenderContent';
+import InstagramEmbed from '@/components/ui/InstagramEmbed';
 
 interface Article {
   id: string;
@@ -16,6 +17,7 @@ interface Article {
   excerpt_en: string;
   excerpt_ar: string;
   image_url: string;
+  video_url?: string;
   author: string;
   published_at: string;
 }
@@ -87,6 +89,7 @@ export default function ArticleDetailPage() {
           <span>{new Date(article.published_at).toLocaleDateString(isAr ? 'ar-JO' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
         </div>
 
+        {article.video_url && <InstagramEmbed url={article.video_url} />}
         <RenderContent text={isAr ? (article.content_ar || article.excerpt_ar) : (article.content_en || article.excerpt_en)} />
       </div>
     </main>
