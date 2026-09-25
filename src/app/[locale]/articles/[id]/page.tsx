@@ -74,8 +74,8 @@ export default function ArticleDetailPage() {
       </Link>
 
       {article.image_url && (
-        <div className="card-warm" style={{ padding: 0, overflow: 'hidden', marginBottom: '2rem' }}>
-          <img src={article.image_url} alt="" style={{ width: '100%', height: '320px', objectFit: 'cover', display: 'block' }} />
+        <div className="card-warm" style={{ padding: 0, overflow: 'hidden', marginBottom: '2rem', background: '#0a0d14' }}>
+          <img src={article.image_url} alt="" style={{ width: '100%', height: '380px', objectFit: 'contain', display: 'block' }} />
         </div>
       )}
 

@@ -70,8 +70,8 @@ export default function ArticlesPage() {
               style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column', animationDelay: `${i * 0.1}s` }}>
               {article.image_url ? (
                 <div style={{ position: 'relative' }}>
-                  <div style={{ height: '200px', overflow: 'hidden', borderRadius: '1.25rem 1.25rem 0 0' }}>
-                    <img src={article.image_url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.4s ease' }}
+                  <div style={{ height: '200px', overflow: 'hidden', borderRadius: '1.25rem 1.25rem 0 0', background: '#0a0d14' }}>
+                    <img src={article.image_url} alt="" style={{ width: '100%', height: '100%', objectFit: 'contain', transition: 'transform 0.4s ease' }}
                       onMouseEnter={e => (e.currentTarget.style.transform = 'scale(1.05)')}
                       onMouseLeave={e => (e.currentTarget.style.transform = 'scale(1)')}
                     />
