@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { Menu, X, ChevronDown, Globe } from 'lucide-react';
+import ThemeToggle from '@/components/ThemeToggle';
 
 export default function Navbar() {
   const t = useTranslations('nav');
@@ -31,6 +32,7 @@ export default function Navbar() {
     { key: 'articles', href: `/${locale}/articles` },
     { key: 'news', href: `/${locale}/news` },
     { key: 'research', href: `/${locale}/research` },
+    { key: 'registration', href: `/${locale}/registration` },
     { key: 'contact', href: `/${locale}/contact` },
   ];
 
@@ -86,7 +88,7 @@ export default function Navbar() {
             <div style={{
               position: 'absolute', top: 'calc(100% - 4px)',
               [locale === 'ar' ? 'right' : 'left']: 0,
-              background: 'rgba(255,255,255,0.97)',
+              background: 'var(--dropdown-bg)',
               border: '1px solid rgba(232,85,10,0.18)', borderRadius: '0.85rem',
               padding: '0.75rem 0.4rem 0.4rem', minWidth: '210px',
               backdropFilter: 'blur(20px)',
@@ -100,7 +102,7 @@ export default function Navbar() {
               {aboutLinks.map(({ key, href }) => (
                 <Link key={key} href={href} style={{
                   display: 'block', padding: '0.6rem 0.9rem',
-                  color: 'rgba(43,33,26,0.75)', textDecoration: 'none',
+                  color: 'var(--dropdown-text)', textDecoration: 'none',
                   fontSize: '0.875rem', borderRadius: '0.5rem', transition: 'all 0.2s ease',
                 }}
                   onMouseEnter={e => {
@@ -110,7 +112,7 @@ export default function Navbar() {
                   }}
                   onMouseLeave={e => {
                     (e.currentTarget as HTMLElement).style.background = 'transparent';
-                    (e.currentTarget as HTMLElement).style.color = 'rgba(43,33,26,0.75)';
+                    (e.currentTarget as HTMLElement).style.color = 'var(--dropdown-text)';
                     (e.currentTarget as HTMLElement).style.paddingLeft = '0.9rem';
                   }}
                 >
@@ -129,6 +131,8 @@ export default function Navbar() {
             style={{ fontSize: '0.82rem', padding: '0.5rem 1.1rem', marginLeft: '0.5rem' }}>
             {t('skymap')}
           </Link>
+
+          <span style={{ marginLeft: '0.25rem', display: 'flex' }}><ThemeToggle /></span>
 
           {/* Language switcher */}
           <Link href={`/${otherLocale}`} style={{
@@ -189,6 +193,7 @@ export default function Navbar() {
             { label: t('articles'), href: `/${locale}/articles` },
             { label: t('news'), href: `/${locale}/news` },
             { label: t('research'), href: `/${locale}/research` },
+            { label: t('registration'), href: `/${locale}/registration` },
             { label: t('contact'), href: `/${locale}/contact` },
           ].map(({ label, href }) => (
             <Link key={href} href={href} onClick={() => setMenuOpen(false)} style={{
@@ -198,6 +203,7 @@ export default function Navbar() {
             }}>{label}</Link>
           ))}
           <div style={{ marginTop: '1rem', display: 'flex', gap: '0.75rem' }}>
+            <ThemeToggle />
             <Link href={`/${locale}/skymap`} className="btn-glow btn-primary"
               style={{ fontSize: '0.9rem', flex: 1, justifyContent: 'center' }} onClick={() => setMenuOpen(false)}>
               {t('skymap')}

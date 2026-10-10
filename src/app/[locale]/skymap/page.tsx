@@ -49,8 +49,8 @@ export default function SkyMapPage() {
               <div key={i} style={{
                 display: 'flex', alignItems: 'center', gap: '0.35rem',
                 padding: '0.35rem 0.85rem',
-                background: '#f5f5f5',
-                border: '1px solid #e0e0e0',
+                background: 'var(--bg-secondary)',
+                border: '1px solid var(--border-warm)',
                 borderRadius: '9999px',
                 fontSize: '0.78rem', color: 'var(--text-secondary)', fontWeight: 500,
               }}>

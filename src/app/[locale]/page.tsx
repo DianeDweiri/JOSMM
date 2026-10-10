@@ -4,6 +4,7 @@ import { useLocale } from 'next-intl';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
+import MeteorShower from '@/components/MeteorShower';
 
 interface Post {
   id: string;
@@ -42,7 +43,7 @@ function RecentSection({
           color: 'var(--text-primary)', textDecoration: 'none',
           fontSize: '0.875rem', fontWeight: 600,
           display: 'flex', alignItems: 'center', gap: '0.3rem',
-          border: '1px solid #e0e0e0',
+          border: '1px solid var(--border-warm)',
           padding: '0.45rem 1rem', borderRadius: '9999px',
           transition: 'all 0.25s ease',
         }}
@@ -53,7 +54,7 @@ function RecentSection({
           }}
           onMouseLeave={e => {
             (e.currentTarget as HTMLElement).style.background = 'transparent';
-            (e.currentTarget as HTMLElement).style.borderColor = '#e0e0e0';
+            (e.currentTarget as HTMLElement).style.borderColor = 'var(--border-warm)';
             (e.currentTarget as HTMLElement).style.color = 'var(--text-primary)';
           }}
         >
@@ -142,6 +143,7 @@ export default function HomePage() {
               display: 'block',
             }}
           />
+          <MeteorShower />
           <div className="hero-title-wrap" style={{
             position: 'absolute', top: '19%', left: '50%', transform: 'translateX(-50%)',
             width: '90%', maxWidth: '900px', textAlign: 'center', zIndex: 2,
@@ -322,11 +324,11 @@ export default function HomePage() {
             <div key={i} className="card-warm" style={{ padding: '1.5rem', textAlign: 'center' }}>
               <div style={{
                 width: '56px', height: '56px', borderRadius: '50%',
-                border: '1px solid #e0e0e0',
-                background: '#f5f5f5',
+                border: '1px solid var(--border-warm)',
+                background: 'var(--bg-secondary)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 margin: '0 auto 1rem',
-                color: '#6b6b6b',
+                color: 'var(--text-muted)',
               }}>
                 <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                   <circle cx="12" cy="8" r="4"/>
@@ -354,29 +356,41 @@ export default function HomePage() {
         </p>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '1.25rem' }}>
           {[
-            { ar: 'الدكتور عوني محمد صالح الخصاونة', en: 'Dr. Awni Mohammad Saleh Al-Khasawneh', title_ar: 'رئيس الجمعية', title_en: 'President' },
-            { ar: 'الدكتور أحمد عبد الحليم أحمد الملاعبة', en: 'Dr. Ahmad Abd Al-Haleem Ahmad Al-Malaabeh', title_ar: 'نائب الرئيس', title_en: 'Vice President' },
+            { ar: 'الدكتور عوني محمد صالح الخصاونة', en: 'Dr. Awni Mohammad Saleh Al-Khasawneh', title_ar: 'رئيس الجمعية', title_en: 'President', img: '/board/awni.jpg' },
+            { ar: 'الدكتور أحمد عبد الحليم أحمد الملاعبة', en: 'Dr. Ahmad Abd Al-Haleem Ahmad Al-Malaabeh', title_ar: 'نائب الرئيس', title_en: 'Vice President', img: '/board/ahmad.jpeg' },
             { ar: 'تغريد أحمد القدحات', en: 'Taghrid Ahmad Al-Qudahat', title_ar: 'أمينة السر', title_en: 'Secretary' },
-            { ar: 'دلال خالد محمد اللالا', en: 'Dalal Khaled Mohammad Al-Lala', title_ar: 'أمينة الصندوق', title_en: 'Treasurer' },
-            { ar: 'الدكتور محمد فهد الغرايبة', en: 'Dr. Mohammad Fahd Al-Gharaibeh', title_ar: 'عضو هيئة إدارية', title_en: 'Board Member' },
-            { ar: 'الدكتور سطام سالم الشقور', en: 'Dr. Sattam Salem Al-Shaqour', title_ar: 'عضو هيئة إدارية', title_en: 'Board Member' },
+            { ar: 'دلال خالد محمد اللالا', en: 'Dalal Khaled Mohammad Al-Lala', title_ar: 'أمينة الصندوق', title_en: 'Treasurer', img: '/board/dalal.jpeg' },
+            { ar: 'الدكتور محمد فهد الغرايبة', en: 'Dr. Mohammad Fahd Al-Gharaibeh', title_ar: 'عضو هيئة إدارية', title_en: 'Board Member', img: '/board/mohammad.jpeg' },
+            { ar: 'الدكتور سطام سالم الشقور', en: 'Dr. Sattam Salem Al-Shaqour', title_ar: 'عضو هيئة إدارية', title_en: 'Board Member', img: '/board/sattam.jpeg' },
             { ar: 'صهيب جمعة السليحات', en: 'Sohaib Juma Al-Sulehat', title_ar: 'عضو هيئة إدارية', title_en: 'Board Member' },
             { ar: 'مجد العبيدات', en: 'Majd Al-Obeidat', title_ar: 'عضو احتياط', title_en: 'Reserve Member' },
           ].map((member, i) => (
             <div key={i} className="card-warm" style={{ padding: '1.5rem', textAlign: 'center' }}>
-              <div style={{
-                width: '56px', height: '56px', borderRadius: '50%',
-                border: '1px solid #e0e0e0',
-                background: '#f5f5f5',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                margin: '0 auto 1rem',
-                color: '#6b6b6b',
-              }}>
-                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="12" cy="8" r="4"/>
-                  <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
-                </svg>
-              </div>
+              {member.img ? (
+                <div style={{
+                  width: '110px', height: '110px', borderRadius: '50%',
+                  border: '3px solid #e8550a', overflow: 'hidden',
+                  margin: '0 auto 1rem',
+                }}>
+                  <img
+                    src={member.img}
+                    alt={isAr ? member.ar : member.en}
+                    style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top' }}
+                  />
+                </div>
+              ) : (
+                <div style={{
+                  width: '110px', height: '110px', borderRadius: '50%',
+                  border: '1px solid var(--border-warm)', background: 'var(--bg-secondary)',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  margin: '0 auto 1rem', color: 'var(--text-muted)',
+                }}>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="12" cy="8" r="4"/>
+                    <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+                  </svg>
+                </div>
+              )}
               <div style={{ fontWeight: 700, color: 'var(--text-primary)', fontSize: '0.88rem', marginBottom: '0.35rem', lineHeight: 1.4 }}>
                 {isAr ? member.ar : member.en}
               </div>

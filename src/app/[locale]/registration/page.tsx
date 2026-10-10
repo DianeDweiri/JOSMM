@@ -15,7 +15,7 @@ const COUNTRIES = [
 const inputStyle: React.CSSProperties = {
   width: '100%',
   padding: '0.85rem 1rem',
-  background: '#fff',
+  background: 'var(--bg-card)',
   border: '1px solid #ddd',
   borderRadius: '0.65rem',
   color: '#222',
@@ -109,7 +109,7 @@ export default function RegistrationPage() {
           padding: '0.6rem 1.1rem', borderRadius: '9999px',
           fontSize: '0.85rem', fontWeight: 600, cursor: 'pointer',
           border: `1.5px solid ${value === o.val ? '#e8550a' : '#ddd'}`,
-          background: value === o.val ? 'rgba(232,85,10,0.08)' : '#fff',
+          background: value === o.val ? 'rgba(232,85,10,0.08)' : 'var(--bg-card)',
           color: value === o.val ? '#e8550a' : '#5c4f44',
           transition: 'all 0.2s ease',
         }}>
@@ -332,7 +332,7 @@ export default function RegistrationPage() {
             <label style={{
               display: 'flex', alignItems: 'center', gap: '0.75rem',
               padding: '0.85rem 1rem', borderRadius: '0.65rem', cursor: 'pointer',
-              border: '1.5px dashed #ddd', background: '#fafafa',
+              border: '1.5px dashed var(--border-warm)', background: 'var(--bg-secondary)',
               flexDirection: isAr ? 'row-reverse' : 'row',
             }}>
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e8550a" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -367,7 +367,7 @@ export default function RegistrationPage() {
                     padding: '0.55rem 1.5rem', borderRadius: '9999px',
                     fontSize: '0.875rem', fontWeight: 600, cursor: 'pointer',
                     border: `1.5px solid ${agreed === opt.val ? '#e8550a' : '#ddd'}`,
-                    background: agreed === opt.val ? 'rgba(232,85,10,0.08)' : '#fff',
+                    background: agreed === opt.val ? 'rgba(232,85,10,0.08)' : 'var(--bg-card)',
                     color: agreed === opt.val ? '#e8550a' : '#5c4f44',
                     transition: 'all 0.2s ease',
                   }}>

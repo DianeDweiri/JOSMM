@@ -272,3 +272,36 @@ input::placeholder, textarea::placeholder {
   color: #b0a090 !important;
   font-weight: 400 !important;
 }
+
+/* ── DARK MODE ── */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-primary: #0b0d12;
+  --bg-secondary: #12151c;
+  --bg-card: #141821;
+  --bg-card-hover: #1a1f2b;
+  --text-primary: #f2f2f2;
+  --text-secondary: #d4d4d4;
+  --text-muted: #9aa0ab;
+  --border-warm: #2a2f3a;
+}
+[data-theme="dark"] .card-warm {
+  background: var(--bg-card);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+}
+[data-theme="dark"] .card-warm:hover { border-color: #e8550a; }
+[data-theme="dark"] ::-webkit-scrollbar-thumb { background: #2a2f3a; }
+[data-theme="dark"] input,
+[data-theme="dark"] textarea,
+[data-theme="dark"] select {
+  background: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-warm) !important;
+}
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder { color: #6b7280 !important; }
+body, .card-warm { transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; }
+
+/* dropdown colors */
+:root { --dropdown-bg: rgba(255,255,255,0.97); --dropdown-text: rgba(43,33,26,0.75); }
+:root[data-theme="dark"] { --dropdown-bg: rgba(20,24,33,0.97); --dropdown-text: rgba(242,242,242,0.85); }
